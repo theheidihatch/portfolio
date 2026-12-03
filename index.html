@@ -47,6 +47,23 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 #lb .ct{position:absolute;top:26px;left:20px;color:#d8c1d6;font-size:14px}
 @media(max-width:640px){#lb .pv,#lb .nx{top:auto;bottom:12px;transform:none}}
 .zoomable{cursor:zoom-in}
+
+/* phone layout */
+.rr .more{display:none}
+@media(max-width:640px){
+ .rr .legs{display:none}.rr.open .legs{display:grid}
+ .rr .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;margin:4px 0 14px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+ .rr .more:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ #places .wrap{display:flex;flex-direction:column}#places .story{order:3}#places .maps{order:4;margin-top:16px}
+ #places .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}
+ .chips li{flex:0 0 auto;scroll-snap-align:start}.chips button{white-space:nowrap}
+ #about .season,#slc .picks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,16px);gap:14px;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+ .season::-webkit-scrollbar,.picks::-webkit-scrollbar{display:none}
+ .season figure,.picks .pick{flex:0 0 80%;scroll-snap-align:start}
+ .season .rd{grid-column:auto}.season .rd .m{aspect-ratio:3/4}
+ .swipe{display:block;font-size:14px;color:inherit;opacity:.7;margin-top:10px}
+}
+.swipe{display:none}
 </style>
 </head>
 <body>
@@ -101,9 +118,9 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
   <div class="board"><canvas id="led" aria-hidden="true"></canvas><h1 style="position:absolute;left:-9999px">Heidi Hatch</h1></div>
   <div class="hgrid">
    <div>
-    <p class="lede fx">From the support queue to the product roadmap.</p>
+    <p class="lede fx">I turn what customers say into what teams build.</p>
     <p>I'm a Customer Support Manager at Luminous, a B2B inventory management SaaS for brands, 3PLs and their ERP and fulfillment partners. I lead a 7-person team across the US and the Philippines, and most of my work now lives where support meets product: writing requirements, testing what engineering builds, and building the internal tools my team runs on.</p>
-    <p>Next, I'm moving into product: product management, technical program management, or customer success.</p>
+    <p>I'm looking for my next role in product management, technical program management or customer success: anywhere I can own the customer relationship, turn feedback into clear requirements and priorities, and see it through to what ships.</p>
     <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div>
    </div>
    <div class="shot px" data-src="img/headshot.webp" data-alt="Heidi Hatch in a navy graduation gown under purple redbud blossoms"></div>
@@ -758,6 +775,11 @@ show('scotland');
  let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)},{passive:true});
  const mark=()=>$$(SEL).forEach(el=>{if(!el.closest('.pick,#demo'))el.classList.add('zoomable')});mark();new MutationObserver(mark).observe($('#sphotos'),{childList:true});
 }
+
+/* phone: race report stories fold away behind a button */
+{document.querySelectorAll('.rr .legs').forEach(l=>{const a=l.closest('.rr'),b=document.createElement('button');b.type='button';b.className='more';b.setAttribute('aria-expanded','false');b.textContent='Read the full story';
+ b.onclick=()=>{const o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read the full story'};l.before(b)});
+ document.querySelectorAll('.season,.picks').forEach(g=>{const h=document.createElement('span');h.className='swipe';h.textContent='Swipe for more';g.after(h)});}
 </script>
 </body>
 </html>
