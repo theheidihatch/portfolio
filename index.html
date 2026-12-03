@@ -33,6 +33,19 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 @media (pointer:fine){html.cur,html.cur *{cursor:none!important}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#lb{position:fixed;inset:0;z-index:9990;background:rgba(20,6,26,.96);display:none;align-items:center;justify-content:center;padding:56px clamp(12px,6vw,88px)}
+#lb.on{display:flex}
+#lb .st{max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+#lb img,#lb video{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:12px;display:block;background:#2b0f37}
+#lb p{margin:0;color:#e7d6e6;font-size:15px;text-align:center}
+#lb button{position:absolute;border:0;border-radius:999px;background:rgba(255,214,236,.14);color:#fff;font:inherit;font-weight:700;width:48px;height:48px;font-size:22px;line-height:1;cursor:pointer}
+#lb button:hover{background:rgba(255,214,236,.28)}
+#lb button:focus-visible{outline:2px solid #ffd6ec;outline-offset:2px}
+#lb .x{top:14px;right:14px}#lb .pv{left:12px;top:50%;transform:translateY(-50%)}#lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+#lb .ct{position:absolute;top:26px;left:20px;color:#d8c1d6;font-size:14px}
+@media(max-width:640px){#lb .pv,#lb .nx{top:auto;bottom:12px;transform:none}}
+.zoomable{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -365,7 +378,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 .wg p{margin:0;font-size:15px;color:var(--soft)}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px clamp(28px,4vw,56px);margin-top:clamp(40px,5vw,64px);padding-top:32px;border-top:1px solid var(--line)}
 .extra h4{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:28px;margin:0 0 14px}
-.edu{list-style:none;margin:0;padding:0;display:grid;gap:14px}.edu li{border-left:4px solid var(--pink);padding-left:14px}.edu b{display:block;font-size:17px}.edu span{color:var(--soft);font-size:15px}.edu p{margin:4px 0 0;font-size:15px}.extra .svc{margin-top:28px}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:14px}.edu li{border-left:4px solid var(--pink);padding-left:14px}.edu b{display:block;font-size:17px}.edu span{color:var(--soft);font-size:15px}.edu p{margin:4px 0 0;font-size:15px}.edu .pts{margin:6px 0 0;padding-left:18px;font-size:15px;display:grid;gap:4px}.edu .pts li{border:0;padding:0}.edu .pts li::marker{color:var(--pink)}.extra .svc{margin-top:28px}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}.tools span{display:block;font-weight:700;font-size:14px;color:var(--soft);margin-bottom:8px}.tools p{display:flex;flex-wrap:wrap;gap:6px;margin:0}.tools i{font-style:normal;font-size:15px;font-weight:500;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;transition:background .2s,color .2s}.tools i:hover{background:var(--plum);color:#fff}
 @media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -394,7 +407,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
   </div>
   <div class="extra">
    <div><h4>Education</h4><ul class="edu"><li><b>B.S. Microbiology</b><span>Brigham Young University · 2024</span></li><li><b>CAPM, Certified Associate in Project Management</b><span>In progress</span></li></ul>
-    <h4 class="svc">Service</h4><ul class="edu"><li><b>Mentor, Big Brothers Big Sisters of Utah</b><span>Mentor 2.0 program · 2026 – now</span><p>Matched with a high school freshman. We check in every week and meet up at monthly school events.</p></li><li><b>Full-time missionary, Lansing, Michigan</b><span>The Church of Jesus Christ of Latter-day Saints · 2020 – 2021</span><p>Served 18 months, including a stint as social media specialist: ran Facebook ad campaigns and trained 200+ people on social media.</p></li></ul></div>
+    <h4 class="svc">Service</h4><ul class="edu"><li><b>Mentor, Big Brothers Big Sisters of Utah</b><span>Mentor 2.0 program · 2026 – now</span><p>Mentoring a high school freshman through her first years of high school: helping her set goals, map out a plan to reach them, and have someone in her corner along the way.</p></li><li><b>Full-time missionary, Lansing, Michigan</b><span>The Church of Jesus Christ of Latter-day Saints · 2020 – 2021</span><ul class="pts"><li>Daily cold outreach: starting conversations with strangers and following up with the ones who were interested</li><li>Supported new member retention through regular follow-up and check-ins</li><li>Social media specialist for 7 months: Facebook ad campaigns, trained 200+ people</li></ul></li></ul></div>
    <div><h4>Tools I work in</h4><div class="tools">
     <div><span>Product & tickets</span><p><i>Jira</i><i>Pylon</i><i>Confluence</i><i>Intercom</i></p></div>
     <div><span>AI</span><p><i>Claude</i><i>Claude Code</i><i>Skills & agents</i><i>MCP</i><i>ChatGPT</i></p></div>
@@ -716,6 +729,33 @@ $('#story').addEventListener('keydown',e=>{if(e.key==='ArrowRight')scrollStrip(1
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&(t.matches('#chips button')||t.classList.contains('pin')))show(t.dataset.k)});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t.dataset.k)}});
 show('scotland');
+}
+
+/* lightbox: click any photo or video to see it bigger */
+{
+ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo viewer');
+ lb.innerHTML='<span class="ct"></span><div class="st"></div><button type="button" class="pv" aria-label="Previous">&#8249;</button><button type="button" class="nx" aria-label="Next">&#8250;</button><button type="button" class="x" aria-label="Close">&#215;</button>';
+ document.body.append(lb);const st=lb.querySelector('.st'),ct=lb.querySelector('.ct');let list=[],idx=0,last=null;
+ const SEL='#sphotos figure, .season .m, .piano, .duo .px, .px';
+ const itemOf=t=>{if(t.closest('a,button,#demo,#lb,.pick'))return null;return t.closest('#sphotos figure')||t.closest('.season .m, .piano, .px')};
+ const groupOf=it=>{if(it.closest('#sphotos'))return $$('#sphotos figure');if(it.closest('.season'))return $$('.season .m');if(it.closest('.duo'))return $$('.duo .px');return [it]};
+ const mediaOf=it=>{const v=it.querySelector('video');if(v)return{v:1,src:v.getAttribute('src'),alt:v.getAttribute('aria-label')||''};const im=it.querySelector('img');if(im)return{src:im.getAttribute('src'),alt:im.alt||it.dataset.alt||''};if(it.dataset.src)return{src:it.dataset.src,alt:it.dataset.alt||''};return null};
+ function render(){const m=mediaOf(list[idx]);if(!m)return;st.innerHTML='';let el;
+  if(m.v){el=document.createElement('video');el.src=m.src;el.controls=true;el.autoplay=true;el.loop=true;el.playsInline=true;el.setAttribute('aria-label',m.alt)}
+  else{el=new Image();el.src=m.src;el.alt=m.alt}
+  st.append(el);if(m.alt&&!m.v){const p=document.createElement('p');p.textContent=m.alt;st.append(p)}
+  const many=list.length>1;lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=many?'':'none';ct.textContent=many?(idx+1)+' / '+list.length:''}
+ function open(it){list=groupOf(it).filter(mediaOf);idx=Math.max(0,list.indexOf(it));last=document.activeElement;
+  $$('video').forEach(v=>{if(!lb.contains(v)&&!v.muted){v.muted=true;const b=$('#snd');if(b)b.textContent='Play with sound'}});
+  render();lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus()}
+ function close(){lb.classList.remove('on');st.innerHTML='';document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+ const go=d=>{if(list.length<2)return;idx=(idx+d+list.length)%list.length;render()};
+ addEventListener('click',e=>{if(lb.classList.contains('on'))return;const it=itemOf(e.target);if(it&&mediaOf(it)){e.preventDefault();open(it)}});
+ lb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.classList.contains('x'))close();else go(b.classList.contains('nx')?1:-1);return}if(e.target===lb||e.target===st)close()});
+ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+ let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)},{passive:true});
+ const mark=()=>$$(SEL).forEach(el=>{if(!el.closest('.pick,#demo'))el.classList.add('zoomable')});mark();new MutationObserver(mark).observe($('#sphotos'),{childList:true});
 }
 </script>
 </body>
