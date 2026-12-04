@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heidi Hatch</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Heidi Hatch: Customer Support Manager at Luminous, moving into product. Race reports from my work, the people I coach, and where I've been.">
+<meta name="description" content="Heidi Hatch: Customer Support Manager at Luminous, moving into product. Case studies from my work, the people I coach, and where I've been.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,16 +54,139 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
  .rr .legs{display:none}.rr.open .legs{display:grid}
  .rr .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;margin:4px 0 14px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
  .rr .more:focus-visible{outline:2px solid currentColor;outline-offset:3px}
- #places .wrap{display:flex;flex-direction:column}#places .story{order:3}#places .maps{order:4;margin-top:16px}
+ 
  #places .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}
  .chips li{flex:0 0 auto;scroll-snap-align:start}.chips button{white-space:nowrap}
  #about .season,#slc .picks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,16px);gap:14px;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 8px;scrollbar-width:none}
  .season::-webkit-scrollbar,.picks::-webkit-scrollbar{display:none}
  .season figure,.picks .pick{flex:0 0 80%;scroll-snap-align:start}
- .season .rd{grid-column:auto}.season .rd .m{aspect-ratio:3/4}
+ #about .season .rd{grid-column:auto}#about .season .rd .m{aspect-ratio:3/4}
  .swipe{display:block;font-size:14px;color:inherit;opacity:.7;margin-top:10px}
 }
 .swipe{display:none}
+.jira .ok,.jira .bad{font-weight:700;padding:1px 6px;border-radius:4px}.jira .ok{background:#e3fcef;color:#006644}.jira .bad{background:#ffebe6;color:#bf2600}
+.badge b{line-height:1;margin-bottom:10px}.badge span{display:block;line-height:1.35}
+
+.chips .xtra{display:none}.chips.all .xtra{display:list-item}.chips .morechip button{background:transparent;border:2px dashed currentColor}
+details.moreproj,details.earlyd,details.slcd{margin-top:clamp(28px,4vw,44px)}
+details.moreproj>summary,details.earlyd>summary,details.slcd>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:18px 22px;border-radius:18px;border:2px solid currentColor;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+details>summary::-webkit-details-marker{display:none}
+details.moreproj>summary small,details.earlyd>summary small,details.slcd>summary small{font-family:Figtree,sans-serif;font-weight:500;font-size:16px;opacity:.75}
+details.moreproj>summary::after,details.earlyd>summary::after,details.slcd>summary::after{content:"+";margin-left:auto;font-size:30px;line-height:1}
+details[open].moreproj>summary::after,details[open].earlyd>summary::after,details[open].slcd>summary::after{content:"−"}
+details>summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
+.slc{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}details.slcd{margin-top:0}
+
+/* wide interactive exhibits */
+.rbody:has(.ex.wide){grid-template-columns:minmax(0,1fr)}
+.rbody:has(.ex.wide) .legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}.rbody:has(.ex.wide) .legs>div{display:block}.rbody:has(.ex.wide) .legs>div>b{display:block;margin-bottom:6px}
+.ex.wide{padding:clamp(16px,2.4vw,30px)}
+.xtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.xtabs button{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;opacity:.75}
+.xtabs button[aria-selected="true"]{background:var(--a);border-color:var(--a);color:#fff;opacity:1}
+.xtabs button:focus-visible,.sgrid button:focus-visible,.alist button:focus-visible,.seg button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.xh{margin:0 0 14px;font-size:15px;color:var(--sub)}
+.spec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px);align-items:start}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sgrid button{aspect-ratio:1;border-radius:12px;border:2px solid var(--a);background:var(--a);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
+.sgrid button:hover{transform:translateY(-2px)}
+.sgrid button.p{background:repeating-linear-gradient(135deg,var(--a) 0 6px,transparent 6px 12px);color:inherit}
+.sgrid button.n{background:none;border-style:dashed;color:inherit}
+.sgrid button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c),0 0 0 6px currentColor}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:14px;height:14px;border-radius:4px;border:2px solid var(--a);background:var(--a)}
+.leg i.p{background:repeating-linear-gradient(135deg,var(--a) 0 3px,transparent 3px 6px)}.leg i.n{background:none;border-style:dashed}
+.scard{background:#fff;color:#2c0f35;border-radius:16px;padding:20px 22px;min-height:100%;box-shadow:0 1px 2px rgba(44,15,53,.12)}
+.scard .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700}
+.scard .id{color:#8a6a8e}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.P1{background:#ffe1ec;color:#a3124f}.pill.P2{background:#f1e4fa;color:#5b2a86}.pill.P3{background:#eef0f4;color:#44506a}
+.pill.y{background:#e3fcef;color:#006644}.pill.p{background:#fff4d6;color:#7a5200}.pill.n{background:#ffebe6;color:#bf2600}
+.scard h5{font-size:20px;margin:4px 0 12px;line-height:1.25}
+.scard .lab{font-size:12px;font-weight:700;text-transform:none;color:#8a6a8e;margin:14px 0 4px}
+.scard p{margin:0;font-size:15px;line-height:1.5}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qa div{background:#fff;color:#2c0f35;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.45}
+.qa b{display:block;font-size:16px;margin-bottom:8px}.qa em{display:block;font-style:normal;font-weight:700;font-size:12px;color:#8a6a8e;margin-top:8px}
+.roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:r}
+.roll li{background:#fff;color:#2c0f35;border-radius:14px;padding:16px;font-size:14px;line-height:1.45;position:relative;border-top:5px solid var(--a)}
+.roll li:last-child{background:var(--a);color:#fff}
+.roll .d{display:block;font-weight:800;font-size:13px;opacity:.75}.roll b{display:block;font-size:16px;margin:4px 0 6px}
+.auto{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,2.6vw,30px);align-items:start}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alist button{width:100%;text-align:left;font:inherit;font-size:15px;font-weight:700;line-height:1.3;padding:11px 14px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.55);color:inherit;cursor:pointer;display:block}
+.alist button small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
+.alist button[aria-pressed="true"]{background:#fff;border-color:var(--a)}
+.rule{background:#fff;color:#172b4d;border-radius:16px;padding:18px 20px;font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 1px 2px rgba(9,30,66,.2)}
+.rule .rt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.rule .rt b{font-size:16px}.rule .rt span{font-size:12px;color:#5e6c84;white-space:nowrap}
+.blk{border:1px solid #dfe1e6;border-radius:10px;padding:10px 12px;position:relative}
+.blk+.blk{margin-top:18px}.blk+.blk::before{content:"";position:absolute;left:22px;top:-19px;height:18px;border-left:2px solid #c1c7d0}
+.blk .k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.blk.w .k{background:#deebff;color:#0747a6}.blk.i .k{background:#fff0b3;color:#7a5200}.blk.t .k{background:#e3fcef;color:#006644}
+.blk ul{margin:0;padding-left:18px}.blk p{margin:0}
+.rule .why{margin-top:14px;padding-top:12px;border-top:1px solid #dfe1e6;color:#42526e}.rule .why b{color:#172b4d}
+.seg{display:inline-flex;border-radius:999px;border:2px solid currentColor;padding:3px;margin-bottom:16px}
+.seg button{font:inherit;font-weight:700;font-size:14px;min-height:36px;padding:6px 16px;border-radius:999px;border:0;background:none;color:inherit;cursor:pointer}
+#auto .seg button{background:transparent;box-shadow:none}#auto .seg button[aria-pressed="true"]{background:var(--a);color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps li{background:#fff;color:#2c0f35;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;border-left:6px solid #c9b6cc;transition:border-color .25s}
+.steps.a li{border-left-color:var(--a)}
+.steps b{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:6px}.steps b span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1e7f1;color:#6b4a70;white-space:nowrap}
+.steps.a b span{background:#e3fcef;color:#006644}
+@media(max-width:900px){.rbody:has(.ex.wide) .legs{grid-template-columns:minmax(0,1fr)}.spec,.auto{grid-template-columns:minmax(0,1fr)}.roll{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.qa{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sgrid button{font-size:13px;border-radius:9px}}
+@media(max-width:640px){.rbody:has(.ex.wide) .legs{display:none}.rr.open .rbody:has(.ex.wide) .legs{display:grid}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpis div{background:#fff;color:#2c0f35;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.35}
+.kpis b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,3.4vw,46px);line-height:1;color:var(--a);margin-bottom:6px}
+.gantt{background:#fff;color:#2c0f35;border-radius:16px;padding:16px 18px 12px;position:relative}
+.gantt .gr{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:12px;font-size:14px;min-height:34px}
+.gantt .gr>span{font-weight:700}
+.gantt .tr{position:relative;height:22px}
+.gantt .bar{position:absolute;top:3px;height:16px;border-radius:8px;background:var(--a)}
+.gantt .bar.m{width:14px;height:14px;top:4px;border-radius:3px;transform:translateX(-7px) rotate(45deg)}
+.gantt .bar.ghost{background:none;border:2px dashed #b9a2bd}
+.gantt .bar small{position:absolute;left:calc(100% + 8px);top:-3px;white-space:nowrap;font-size:12px;font-weight:700;color:#6b4a70}
+.gantt .bar.m small{transform:rotate(-45deg);left:18px;top:-2px}
+.gantt .ax{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;font-size:12px;color:#8a6a8e;margin-top:6px}
+.gantt .ax div{position:relative;height:16px}.gantt .ax i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.themes{display:grid;gap:8px}
+.themes button{display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:12px;align-items:center;width:100%;font:inherit;font-size:14px;font-weight:700;color:inherit;text-align:left;background:rgba(255,255,255,.5);border:2px solid transparent;border-radius:12px;padding:8px 12px;cursor:pointer}
+.themes button[aria-pressed="true"]{background:#fff;border-color:var(--a)}
+.themes .sb{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eee}
+.themes .sb i,.leg i.s1,.leg i.s2,.leg i.s3,.leg i.s4{display:block}
+.s1{background:var(--a)}.s2{background:color-mix(in srgb,var(--a) 55%,#fff)}.s3{background:#e9b949}.s4{background:#d9cfdb}
+.themes .n{font-weight:600;font-size:13px;text-align:right;white-space:nowrap}
+.leg i.s1,.leg i.s2,.leg i.s3,.leg i.s4{border:0}.leg i.s1{background:var(--a)}.leg i.s2{background:color-mix(in srgb,var(--a) 55%,#fff)}.leg i.s3{background:#e9b949}.leg i.s4{background:#d9cfdb}
+.tdet{background:#fff;color:#2c0f35;border-radius:14px;padding:14px 18px;margin-top:12px;font-size:14px}
+.tdet b{font-size:15px}.tdet ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+.qagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.cols{display:flex;align-items:flex-end;gap:16px;height:150px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;height:100%;justify-content:flex-end}
+.cols i{display:block;width:100%;max-width:64px;border-radius:8px 8px 0 0;background:var(--a)}
+.cols b{font-size:15px}
+.tcase{background:#fff;color:#2c0f35;border-radius:14px;padding:16px 18px;margin-top:18px;font-size:14px}
+.tcase .tk{font-size:12px;font-weight:700;color:#8a6a8e}.tcase b{display:block;font-size:16px;margin:2px 0 10px}
+.tcase dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}.tcase dt{font-weight:800;font-size:12px;padding:2px 8px;border-radius:4px;background:#f1e4fa;color:#5b2a86;align-self:start}.tcase dd{margin:0;line-height:1.45}
+.decs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.decs div{background:#fff;color:#2c0f35;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.45;border-top:5px solid var(--a)}
+.decs b{display:block;font-size:17px;margin-bottom:6px}.decs em{display:block;font-style:normal;font-weight:700;font-size:12px;color:#8a6a8e;margin-top:8px}
+/* ticket lanes */
+.lanes{display:grid;gap:8px}
+.lanes .lh,.lanes .lr{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.lanes .lh span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--sub);padding:0 4px}
+.lanes .lh svg{width:16px;height:16px;flex:none}
+.lanes .lr b{font-size:15px;align-self:center;padding-left:4px}
+.lanes .lr p{margin:0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.lanes .lb4{background:#fff;color:#5a3f5f;border:2px dashed #c9b6cc}
+.lanes .la{background:var(--a);color:#fff}
+.bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}.bignum b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(40px,4.4vw,56px);line-height:1;color:var(--a)}.bignum span{font-size:15px;max-width:34ch}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.qagrid,.decs{grid-template-columns:minmax(0,1fr)}.themes button{grid-template-columns:minmax(0,1fr) 60px}.themes .sb{grid-column:1/-1;grid-row:2}.gantt .gr,.gantt .ax{grid-template-columns:118px minmax(0,1fr)}.gantt .gr{font-size:12px;line-height:1.2}
+}
+#qch .r{grid-template-columns:8.5em minmax(0,1fr) 2.5em}#qch .b{display:block;height:22px}
+@media(max-width:700px){.lanes .lh{display:none}.lanes .lr{grid-template-columns:minmax(0,1fr)}.lanes .lr p::before{display:block;font-size:11px;font-weight:800;margin-bottom:4px;opacity:.75}.lanes .lb4::before{content:'BEFORE'}.lanes .la::before{content:'AFTER'}.lanes .lr b{padding:8px 0 0}}
 </style>
 </head>
 <body>
@@ -121,7 +244,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
     <p class="lede fx">I turn what customers say into what teams build.</p>
     <p>I'm a Customer Support Manager at Luminous, a B2B inventory management SaaS for brands, 3PLs and their ERP and fulfillment partners. I lead a 7-person team across the US and the Philippines, and most of my work now lives where support meets product: writing requirements, testing what engineering builds, and building the internal tools my team runs on.</p>
     <p>I'm looking for my next role in product management, technical program management or customer success: anywhere I can own the customer relationship, turn feedback into clear requirements and priorities, and see it through to what ships.</p>
-    <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div>
+    <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="files/Heidi_Hatch_Resume.pdf" download="Heidi_Hatch_Resume.pdf">Download my resume</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div>
    </div>
    <div class="shot px" data-src="img/headshot.webp" data-alt="Graduation photos under the redbud blossoms"></div>
 
@@ -230,40 +353,40 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 </style>
 <section class="band" id="work">
  <div class="wrap">
-  <div class="intro"><h2 class="fx">Race reports</h2><p>Six projects, each told the same way: where it started, what I did, and how it finished. The Command Center story includes two live demos you can click through: the manager view and a rep's view.</p></div>
+  <div class="intro"><h2 class="fx">Case studies</h2><p>My four strongest projects, each told the same way: the problem, what I did and the result. The Command Center story includes two live demos you can click through: the manager view and a rep's view.</p></div>
   <ul class="jump" id="jump"></ul>
 
   <article class="rr lt" id="leg1" style="--c:#f6cbe3;--k:#2c0f35;--a:#8a1f63">
-   <div class="rhead"><div><div class="k">Leg 1 · Product requirements & QA</div><h3 class="fx">Replacing our support platform</h3><div class="sub">Requirements, a QA plan and a rollout for an in-house helpdesk</div></div><div class="badge"><b>34/35</b><span>requirements built in 3 weeks</span></div></div>
+   <div class="rhead"><div><div class="k">Product requirements & QA</div><h3 class="fx">Replacing our support platform</h3><div class="sub">Requirements, a QA program and a rollout for an in-house support desk</div></div><div class="badge"><b>59/85</b><span>requirements shipped before launch</span></div></div>
    <div class="rbody">
     <div class="legs">
-     <div><b>Start line</b><p>Pylon wasn't keeping up with how our team actually works, so Luminous decided to build its own support platform. Someone had to define what "good" looked like before engineering could build it.</p></div>
-     <div><b>The race</b><p>I wrote 35 product requirements based on how my reps really handle tickets. Then I designed a 64-case QA plan, prioritized P1 to P3 by launch impact, and a phased beta rollout for migrating about 13,000 tickets.</p></div>
-     <div><b>Finish</b><p>Engineering built 34 of the 35 requirements within 3 weeks, with a tested plan to move the whole team over without losing history.</p></div>
+     <div><b>The problem</b><p>Our workflow needed dozens of workarounds to run on Pylon. Its alert chime was so quiet reps missed new tickets, tickets didn't show what the client was doing, and AI cost extra. In November 2026, leadership decided to build our own desk.</p></div>
+     <div><b>What I did</b><p>I turned how my team actually works into requirements, writing 58 of the 85, then ran a QA program across an in-app feedback button, Slack threads and structured team test rounds. I got 4 core testers, then all 7 reps, testing as both agent and customer.</p></div>
+     <div><b>The result</b><p>By the pre-launch check, 59 of the 85 had shipped. We went live a week ahead of the original plan, with every Pylon ticket, help article and Jira link carried over.</p></div>
     </div>
-    <div class="ex tile"><h4>Every requirement I wrote, and what shipped</h4><div class="grid35" id="g35" aria-label="35 requirements, 34 built"></div><div class="trio"><div><div class="fin">64</div>QA cases, P1 to P3</div><div><div class="fin">~13k</div>tickets to migrate</div></div></div>
+    <div class="ex tile wide" id="spec">
+     <div class="xtabs" role="tablist"><button role="tab" aria-selected="true" data-t="ov">Overview</button><button role="tab" aria-selected="false" data-t="th">Requirements by theme</button><button role="tab" aria-selected="false" data-t="qa">QA program</button><button role="tab" aria-selected="false" data-t="dec">Key decisions</button></div>
+     <div class="xpane" data-p="ov">
+      <div class="kpis"><div><b>85</b>requirements and feedback items tracked</div><div><b>59</b>shipped by the pre-launch check</div><div><b>7 of 7</b>reps tested as agent and customer</div><div><b>~13k</b>tickets migrated, plus every help article</div></div>
+      <div class="gantt" id="gantt" aria-label="Project timeline, November 1 to December 4, 2026"></div>
+     </div>
+     <div class="xpane" data-p="th" hidden><p class="xh">Every item, grouped by what it does. Tap a theme to see examples.</p><div class="themes" id="themes"></div><div class="tdet" id="tdet" aria-live="polite"></div>
+      <div class="leg"><span><i class="s1"></i>Shipped</span><span><i class="s2"></i>Shipped, final retest</span><span><i class="s3"></i>Partly built</span><span><i class="s4"></i>Not built yet</span></div></div>
+     <div class="xpane" data-p="qa" hidden>
+      <div class="qagrid"><div><h4>Where the 85 items came from</h4><div class="bars" id="qch"></div></div><div><h4>Items logged each week</h4><div class="cols" id="qwk"></div></div></div>
+      <div class="tcase"><span class="tk">Sample test case</span><b>Slack replies sync both ways</b><dl><dt>Given</dt><dd>a client posts a question in their Slack channel</dd><dt>When</dt><dd>a rep replies from the desk, and the client answers in the thread</dd><dt>Then</dt><dd>the reply shows in Slack, and the client's answer lands on the same ticket and moves it to Waiting on You</dd></dl></div>
+     </div>
+     <div class="xpane" data-p="dec" hidden><div class="decs" id="decs"></div></div>
+    </div>
    </div>
   </article>
-
-  <article class="rr" id="leg2" style="--c:#4b1d5e;--k:#fff;--a:#f2a3d3">
-   <div class="rhead"><div><div class="k">Leg 2 · Cross-team process</div><h3 class="fx">Getting dev and support on the same clock</h3><div class="sub">An operating-level agreement (OLA) between engineering and CS</div></div><div class="badge"><b>−23%</b><span>median resolution time</span></div></div>
-   <div class="rbody">
-    <div class="legs">
-     <div><b>Start line</b><p>Some bug fixes were taking a month or two. Support didn't know where tickets stood, dev didn't always get what they needed, and clients felt the gap.</p></div>
-     <div><b>The race</b><p>I proposed and led an OLA with the dev team: response windows on both sides, what CS must include at intake, weekly status updates while a ticket is open, and a 30-day trial so we started with targets we'd actually hit. I also ran a stale-ticket report that kicked off a cleanup.</p></div>
-     <div><b>Finish</b><p>Median resolution down 23% and team reply time down 38%.</p></div>
-    </div>
-    <div class="ex tile"><h4>Before and after the OLA</h4><div class="db" id="ola"></div><div class="keyl"><span>Before</span><span class="a">After</span></div><small>Same-day pickup covers the trial's first week. The stale-ticket drop was a shared win with the dev team.</small></div>
-   </div>
-  </article>
-
   <article class="rr" id="leg3" style="--c:#8a1f63;--k:#fff;--a:#ffd6ec">
-   <div class="rhead"><div><div class="k">Leg 3 · Internal tools</div><h3 class="fx">The Command Center and Rep Boards</h3><div class="sub">One screen to run a support team, and a board for every rep</div></div><div class="badge"><b>15+</b><span>automated jobs running daily</span></div></div>
+   <div class="rhead"><div><div class="k">Internal tools</div><h3 class="fx">The Command Center and Rep Boards</h3><div class="sub">One screen to run a support team, and a board for every rep</div></div><div class="badge"><b>15+</b><span>automated jobs running daily</span></div></div>
    <div class="rbody">
     <div class="legs">
-     <div><b>Start line</b><p>My day was spread across Pylon, Jira, a Replit dashboard, Slack, Gmail and about a dozen separate docs. Reps tracked hours in Clockify, built invoices in Invoicely, and got scorecards as Slack DMs.</p></div>
-     <div><b>The race</b><p>I built a Command Center for me and a Rep Board for each rep, connected to Pylon, Jira, our calendar and CRM. Mine opens with my top 5, the queue ranked by SLA risk, escalations, OLA follow-ups and KPIs. Reps get a time clock, auto-built invoices, time off that lands on the team calendar, scorecards and a level ladder from L1 to L4.</p></div>
-     <div><b>Finish</b><p>Clockify and Invoicely replaced, the Friday leadership update generated automatically, and every rep sees their own numbers and next steps in one place.</p></div>
+     <div><b>The problem</b><p>My day was spread across Pylon, Jira, a Replit dashboard, Slack, Gmail and about a dozen separate docs. Reps tracked hours in Clockify, built invoices in Invoicely, and got scorecards as Slack DMs.</p></div>
+     <div><b>What I did</b><p>I built a Command Center for me and a Rep Board for each rep, connected to Pylon, Jira, our calendar and CRM. Mine opens with my top 5, the queue ranked by SLA risk, escalations, OLA follow-ups and KPIs. Reps get a time clock, auto-built invoices, time off that lands on the team calendar, scorecards and a level ladder from L1 to L4.</p></div>
+     <div><b>The result</b><p>Clockify and Invoicely replaced, the Friday leadership update generated automatically, and every rep sees their own numbers and next steps in one place.</p></div>
     </div>
     <div class="ex tile">
      <div class="mini" role="button" tabindex="0" data-v="cc" style="cursor:pointer" aria-label="Preview of the Command Center with sample data"><div class="top"><span>Command Center · Today</span><span class="tag">Sample data</span></div><div class="body"><nav><b>Start here</b><span>Queue</span><span>Escalations</span><span>OLA trial</span><span>Team</span><span>Reports</span></nav><div class="main"><div class="k4"><div><b>5</b>top tasks</div><div><b>3</b>SLA at risk</div><div><b>2</b>ready for OK</div><div><b>1</b>escalation</div></div><div class="q"><div><span>Client 4 · sync error on POs</span><em>SLA 2h</em></div><div><span>Client 11 · missing SKUs</span><em>SLA 5h</em></div><div><span>Client 2 · invoice question</span><em>SLA 1d</em></div></div></div></div></div>
@@ -272,14 +395,35 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
     </div>
    </div>
   </article>
-
-  <article class="rr lt" id="leg4" style="--c:#dccbf0;--k:#24102e;--a:#5b2a86">
-   <div class="rhead"><div><div class="k">Leg 4 · AI tooling</div><h3 class="fx">Jira Whisperer</h3><div class="sub">Bug tickets engineers can actually use</div></div><div class="badge"><b>35% → 9%</b><span>tickets bounced for missing info</span></div></div>
+  <article class="rr lt" id="leg6" style="--c:#efb0cf;--k:#2c0f35;--a:#4b1d5e">
+   <div class="rhead"><div><div class="k">Automation</div><h3 class="fx">Migrating to Pylon and automating the busywork</h3><div class="sub">46 automations that gave reps their time back</div></div><div class="badge"><b>−70%</b><span>median time to resolve</span></div></div>
    <div class="rbody">
     <div class="legs">
-     <div><b>Start line</b><p>Our AI-written bug tickets pulled in piles of backend data that reps didn't understand. Some of it was wrong, devs couldn't follow it, and tickets bounced back. One missing detail can nearly triple how long a ticket takes.</p></div>
-     <div><b>The race</b><p>I built an AI bug-ticket writer, first in ChatGPT and then in Claude, that sticks to the basics: what the client is seeing, what they expected and why, and the evidence that proves it.</p></div>
-     <div><b>Finish</b><p>Tickets returned for missing info dropped from 35% to 9%, and engineering told us they're easier to read.</p></div>
+     <div><b>The problem</b><p>We moved from Intercom to Pylon, and a lot of the routing, tagging and follow-up was still manual.</p></div>
+     <div><b>What I did</b><p>I configured 46 Pylon automations for tagging, routing and workflows so reps could focus on the actual problem.</p></div>
+     <div><b>The result</b><p>Median resolution dropped from 11.8 hours to under 3.5, saving reps an estimated 160–320 hours.</p></div>
+    </div>
+    <div class="ex tile wide" id="auto">
+     <div class="xtabs" role="tablist"><button role="tab" aria-selected="true" data-t="rules">Top 5 automations</button><button role="tab" aria-selected="false" data-t="tl">Before vs. after</button><button role="tab" aria-selected="false" data-t="res">Results</button></div>
+     <div class="xpane" data-p="rules">
+      <div class="auto"><ul class="alist" id="alist"></ul><div class="rule" id="rule" aria-live="polite"></div></div>
+      <small>Together these five have run more than 27,000 times. Run counts from Pylon, Dec 2026.</small>
+     </div>
+     <div class="xpane" data-p="tl" hidden>
+      <div class="bignum"><b>27,777</b><span>times these five automations did a step a rep or lead used to do by hand</span></div>
+      <div class="lanes" id="lanes"></div>
+     </div>
+     <div class="xpane" data-p="res" hidden><h4>Median time to resolve a ticket</h4><div class="bars" id="py"></div><div class="trio"><div><div class="fin">46</div>automations</div><div><div class="fin">160–320</div>rep hours saved</div></div></div>
+    </div>
+   </div>
+  </article>
+  <article class="rr lt" id="leg4" style="--c:#dccbf0;--k:#24102e;--a:#5b2a86">
+   <div class="rhead"><div><div class="k">AI tooling</div><h3 class="fx">Jira Whisperer</h3><div class="sub">Bug tickets engineers can actually use</div></div><div class="badge"><b>35% → 9%</b><span>tickets bounced for missing info</span></div></div>
+   <div class="rbody">
+    <div class="legs">
+     <div><b>The problem</b><p>Our AI-written bug tickets pulled in piles of backend data that reps didn't understand. Some of it was wrong, devs couldn't follow it, and tickets bounced back. One missing detail can nearly triple how long a ticket takes.</p></div>
+     <div><b>What I did</b><p>I built an AI bug-ticket writer, first in ChatGPT and then in Claude, that sticks to the basics: what the client is seeing, what they expected and why, and the evidence that proves it.</p></div>
+     <div><b>The result</b><p>Tickets returned for missing info dropped from 35% to 9%, and engineering told us they're easier to read.</p></div>
     </div>
     <div class="ex tile"><h4>The same bug, before and after</h4>
      <div class="tl2">Before</div>
@@ -294,10 +438,11 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
      <div class="tl2">After</div>
      <div class="jira" aria-label="After: a clean bug ticket in Jira">
       <div class="jt"><span class="bug"></span><span class="key">CS-1042</span><span class="pri">High</span></div>
-      <div class="js">PO receipts show 0 units after 3PL sync for Client 7</div>
+      <div class="js">Received units don't update after the warehouse sync (PO #1042)</div>
       <dl>
-       <dt>What the client sees</dt><dd>PO #1042 shows 0 units received in the app.</dd>
-       <dt>Expected vs actual</dt><dd>Expected 48 units, matching the 3PL receipt. Actual: 0.</dd>
+       <dt>The issue</dt><dd>After the nightly sync with the client's warehouse, PO #1042 shows 0 units received.</dd>
+       <dt>Expected</dt><dd><span class="ok">48 units received</span>, matching the warehouse's receipt.</dd>
+       <dt>Actual</dt><dd><span class="bad">0 units received</span>. The app thinks 48 units are missing, so the client can't sell stock that's sitting on their shelves.</dd>
        <dt>Steps to reproduce</dt><dd><ol><li>Open PO #1042</li><li>Check the Receiving tab after the nightly sync</li></ol></dd>
        <dt>Evidence</dt><dd><span class="att">receipt.png</span><span class="att">LogRocket session</span></dd>
        <dt>Impact</dt><dd>3 orders affected, still happening</dd>
@@ -306,30 +451,30 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
      <small>Sample ticket for illustration, in the format I built.</small></div>
    </div>
   </article>
-
-  <article class="rr" id="leg5" style="--c:#2a0f33;--k:#fff;--a:#e88ac4">
-   <div class="rhead"><div><div class="k">Leg 5 · Launch QA</div><h3 class="fx">Testing our AI support agent</h3><div class="sub">QA and feedback that shaped a launch</div></div><div class="badge"><b>−33%</b><span>daily inbound tickets</span></div></div>
+  <details class="moreproj"><summary><span>More projects</span><small>Cross-team process and launch QA</small></summary>
+  <article class="rr" id="leg2" style="--c:#4b1d5e;--k:#fff;--a:#f2a3d3">
+   <div class="rhead"><div><div class="k">Cross-team process</div><h3 class="fx">Getting dev and support on the same clock</h3><div class="sub">An operating-level agreement (OLA) between engineering and CS</div></div><div class="badge"><b>−23%</b><span>median resolution time</span></div></div>
    <div class="rbody">
     <div class="legs">
-     <div><b>Start line</b><p>Our CTO built a new AI support agent and chat widget. It needed someone who knew our clients' real questions to test it before customers did.</p></div>
-     <div><b>The race</b><p>I didn't build it, but I put it through its paces: testing it against real ticket scenarios and giving feedback on what it got wrong and how it should behave, until it worked the way our team needed.</p></div>
-     <div><b>Finish</b><p>Daily inbound tickets dropped about 33%, from 40–50 a day to around 30.</p></div>
+     <div><b>The problem</b><p>Some bug fixes were taking a month or two. Support didn't know where tickets stood, dev didn't always get what they needed, and clients felt the gap.</p></div>
+     <div><b>What I did</b><p>I proposed and led an OLA with the dev team: response windows on both sides, what CS must include at intake, weekly status updates while a ticket is open, and a 30-day trial so we started with targets we'd actually hit. I also ran a stale-ticket report that kicked off a cleanup.</p></div>
+     <div><b>The result</b><p>Median resolution down 23% and team reply time down 38%.</p></div>
+    </div>
+    <div class="ex tile"><h4>Before and after the OLA</h4><div class="db" id="ola"></div><div class="keyl"><span>Before</span><span class="a">After</span></div><small>Same-day pickup covers the trial's first week. The stale-ticket drop was a shared win with the dev team.</small></div>
+   </div>
+  </article>
+  <article class="rr" id="leg5" style="--c:#2a0f33;--k:#fff;--a:#e88ac4">
+   <div class="rhead"><div><div class="k">Launch QA</div><h3 class="fx">Testing our AI support agent</h3><div class="sub">QA and feedback that shaped a launch</div></div><div class="badge"><b>−33%</b><span>daily inbound tickets</span></div></div>
+   <div class="rbody">
+    <div class="legs">
+     <div><b>The problem</b><p>Our CTO built a new AI support agent and chat widget. It needed someone who knew our clients' real questions to test it before customers did.</p></div>
+     <div><b>What I did</b><p>I didn't build it, but I put it through its paces: testing it against real ticket scenarios and giving feedback on what it got wrong and how it should behave, until it worked the way our team needed.</p></div>
+     <div><b>The result</b><p>Daily inbound tickets dropped about 33%, from 40–50 a day to around 30.</p></div>
     </div>
     <div class="ex tile"><h4>A typical day of inbound tickets, before and after launch</h4><div class="waf"><div><span>Before</span><div class="cells" id="wb"></div><b>40–50 a day</b></div><div><span>After</span><div class="cells" id="wa"></div><b>~30 a day</b></div></div><div class="trio"><div><div class="fin">~15</div>fewer tickets every day</div><div><div class="fin">~300</div>fewer a month, at about 20 workdays</div></div><small>Each square is one ticket. Dashed squares are the ones the AI agent now handles.</small></div>
    </div>
   </article>
-
-  <article class="rr lt" id="leg6" style="--c:#efb0cf;--k:#2c0f35;--a:#4b1d5e">
-   <div class="rhead"><div><div class="k">Leg 6 · Automation</div><h3 class="fx">Migrating to Pylon and automating the busywork</h3><div class="sub">46 automations that gave reps their time back</div></div><div class="badge"><b>−70%</b><span>median time to resolve</span></div></div>
-   <div class="rbody">
-    <div class="legs">
-     <div><b>Start line</b><p>We moved from Intercom to Pylon, and a lot of the routing, tagging and follow-up was still manual.</p></div>
-     <div><b>The race</b><p>I configured 46 Pylon automations for tagging, routing and workflows so reps could focus on the actual problem.</p></div>
-     <div><b>Finish</b><p>Median resolution dropped from 11.8 hours to under 3.5, saving reps an estimated 160–320 hours.</p></div>
-    </div>
-    <div class="ex tile"><h4>Median time to resolve a ticket</h4><div class="bars" id="py"></div><div class="trio"><div><div class="fin">46</div>automations</div><div><div class="fin">160–320</div>rep hours saved</div></div></div>
-   </div>
-  </article>
+  </details>
  </div>
 </section>
 
@@ -373,6 +518,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
    <div class="cards">
     <div><b>Tier 2 escalation training</b>I created and lead a program training 3 reps in advanced troubleshooting, including using AI to troubleshoot and talk with clients. 2 of them now take escalations.</div>
     <div><b>Hiring and onboarding</b>I've hired and onboarded 6 people, and built our onboarding plan for a team spread across two countries.</div>
+    <div><b>Follow-up that clears the queue</b>I made regular client follow-up the standard. Tickets waiting on client info dropped from about 85 to about 10, and the inbox now holds steady around 30 instead of 100.</div>
     <div><b>SOPs people actually use</b>About 14 Confluence SOPs and Loom guides on ticket priority, go-live QA and bug reporting, plus an escalation quick-reference card.</div>
     <div><b>Mentoring outside work</b>I mentor a high school freshman through Big Brothers Big Sisters of Utah, and I'm looking forward to helping her chase her goals over the next few years.</div>
    </div>
@@ -380,6 +526,30 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
  </div>
 </section>
 
+<section class="band quotes" id="quotes">
+ <div class="wrap">
+  <h2 class="fx">What people say</h2>
+  <div class="qg">
+    <figure class="qt"><blockquote>&ldquo;Luminous is lucky to have you. Thank you for being patient and getting us to the finish line.&rdquo;</blockquote><figcaption><span class="on">On getting his team live on Luminous</span><b>Devon</b>Client, at go-live</figcaption></figure>
+    <figure class="qt"><blockquote>&ldquo;She was, and is, phenomenal to work with. Great hire.&rdquo;</blockquote><figcaption><span class="on">On onboarding their team</span><b>A Luminous client</b>In a note to leadership after onboarding</figcaption></figure>
+    <figure class="qt"><blockquote>&ldquo;Heidi, great job on this account health check. This is exactly what we are wanting to be proactive on.&rdquo;</blockquote><figcaption><span class="on">On flagging an at-risk account and getting a call on the books</span><b>Jared W.</b>Senior leadership, Luminous</figcaption></figure>
+    <figure class="qt"><blockquote>&ldquo;I think having you in this position helps a lot across the board.&rdquo;</blockquote><figcaption><span class="on">On my role as support&#39;s main point of contact with engineering</span><b>Hans Kristian H.</b>Product manager, engineering, Luminous</figcaption></figure>
+    <figure class="qt"><blockquote>&ldquo;I&#39;m so glad you pushed me to automate things in Claude!! It&#39;s honestly so amazing.&rdquo;</blockquote><figcaption><span class="on">On pushing our support team to automate their work with Claude</span><b>Ailec J.</b>Support team lead, Philippines</figcaption></figure>
+    <figure class="qt"><blockquote>&ldquo;She was incredibly helpful anytime I ran into issues and always came through. That kind of support made a real difference.&rdquo;</blockquote><figcaption><span class="on">On day-to-day support</span><b>Brandon</b>Client</figcaption></figure>
+  </div>
+ </div>
+</section>
+<style>
+.quotes{background:var(--mist)}
+.qg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:28px}
+.qt{margin:0;background:var(--bg);border-radius:22px;padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;grid-column:span 3}
+.qt:nth-child(-n+2){grid-column:span 6}
+.qt blockquote{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.4;color:var(--ink,#2c0f35)}
+.qt:nth-child(-n+2) blockquote{font-size:clamp(21px,1.9vw,26px)}
+.qt figcaption{font-size:15px;color:var(--soft)}.qt .on{display:block;font-size:14px;font-style:italic;margin-bottom:10px;padding-top:12px;border-top:1px solid var(--line)}.qt figcaption b{display:block;color:var(--pinkink);font-size:16px}
+@media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}.qt,.qt:nth-child(-n+2){grid-column:auto}}
+@media(max-width:640px){.qg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,16px);margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 8px;scrollbar-width:none}.qg::-webkit-scrollbar{display:none}.qt{flex:0 0 84%;scroll-snap-align:start}}
+</style>
 <style>
 .tl{list-style:none;margin:32px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) auto;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -404,7 +574,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 </style>
 <section class="band" id="splits">
  <div class="wrap">
-  <h2 class="fx">Career splits</h2>
+  <h2 class="fx">Career path</h2>
   <p style="margin-top:14px;font-size:19px;color:var(--soft)">Promoted twice in under a year at Luminous.</p>
   <ol class="tl">
    <li><span class="when">May 2025 – now</span><span><b>Customer Support Manager</b><br><span class="d">Team of 7 across the US and the Philippines, ~300 accounts, ~2,300 tickets a quarter, internal tools and product work.</span></span><span class="at">Luminous</span></li>
@@ -477,7 +647,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
    </div>
   </div>
   <div class="season">
-   <figure><div class="tile m px" data-src="img/race.webp" data-alt="Sunrise on race morning at the St. George Marathon"></div><figcaption><b>Running</b>I finished the St. George Marathon this year and took first in my age group at the Mount Nebo Half! Next up: my very first IRONMAN 70.3.<span class="dist"><i>1.2 mi swim</i><i>56 mi bike</i><i>13.1 mi run</i></span></figcaption></figure>
+   <figure><div class="tile m px" data-src="img/race.webp" data-alt="Race morning at the St. George Marathon start line"></div><figcaption><b>Running</b>I finished the St. George Marathon this year and took first in my age group at the Mount Nebo Half! Next up: my very first IRONMAN 70.3.<span class="dist"><i>1.2 mi swim</i><i>56 mi bike</i><i>13.1 mi run</i></span></figcaption></figure>
    <figure><div class="tile m"><video src="img/lifting-loop.mp4" poster="img/lifting-poster.jpg" muted loop playsinline autoplay aria-label="Squat session with a spotter"></video></div><figcaption><b>Lifting</b>One of my favorite ways to train. I'm a sucker for progressive overload: a little more each week, written down, and watching the numbers climb. Lately: squat sets of 5 at 170+ lb, and I'm not stopping there!</figcaption></figure>
    <figure><div class="tile m px" data-pos="12% 50%" data-src="img/ridge.webp" data-alt="Bootpacking up Peaked Mountain at Grand Targhee, after hiking Mary&#39;s and skiing down the saddle"></div><figcaption><b>Skiing</b>Grand Targhee is the hill I grew up learning on, and the Tetons will always have my heart. But living in the Wasatch, with the mountains this close? Unbeatable.</figcaption></figure>
    <figure><div class="tile m px" data-src="img/naika.webp" data-alt="Naïka live at The Novo, Los Angeles"></div><figcaption><b>Live music</b>I will absolutely travel for a good show! This year I saw Naïka live in Los Angeles and Jessie Reyez in Oakland, two of my current favorites.</figcaption></figure>
@@ -493,9 +663,11 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
     <li class="main"><span class="when">Aug 2027</span><b>IRONMAN 70.3 Utah</b><span class="what">The A race</span></li>
    </ol>
   </div>
-  <div class="early">
+  <details class="earlyd"><summary><span>Earlier chapters</span><small>Piano, rugby and river guiding</small></summary>
+<div class="early">
    <div class="tile m piano"><video src="img/piano-full.mp4" poster="img/piano-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Performing a full piano piece on stage"></video><button type="button" id="snd">Play with sound</button></div>
-   <div class="echap"><h3 class="fx" style="font-size:clamp(28px,3vw,38px)">Earlier chapters</h3><p>In high school, piano was my thing: years of lessons and performances, and later I taught lessons myself. Then came a season with BYU Women's Rugby and a summer guiding whitewater rafts on the Sevier River.</p><div class="duo"><figure><div class="tile m px" data-src="img/rugby.webp" data-alt="Celebrating with a teammate after a BYU Women&#39;s Rugby match"></div><figcaption>BYU Women's Rugby</figcaption></figure><figure><div class="tile m px" data-pos="70% 30%" data-src="img/rafting.webp" data-alt="Guiding a raft through whitewater on the Sevier River"></div><figcaption>Guiding on the Sevier River</figcaption></figure></div></div>
+   <div class="echap"><p>In high school, piano was my thing: years of lessons and performances, and later I taught lessons myself. Then came a season with BYU Women's Rugby and a summer guiding whitewater rafts on the Sevier River.</p><div class="duo"><figure><div class="tile m px" data-src="img/rugby.webp" data-alt="Celebrating with a teammate after a BYU Women&#39;s Rugby match"></div><figcaption>BYU Women's Rugby</figcaption></figure><figure><div class="tile m px" data-pos="70% 30%" data-src="img/rafting.webp" data-alt="Guiding a raft through whitewater on the Sevier River"></div><figcaption>Guiding on the Sevier River</figcaption></figure></div></div>
+  </details>
   </div>
  </div>
 </section>
@@ -536,7 +708,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 </style>
 <section class="band places" id="places">
  <div class="wrap">
-  <h2 class="fx">Places that shaped me</h2>
+  <h2 class="fx">Places I&#39;ve been</h2>
   <p class="lead">Pink means I've been there. The pins are the stories: pick one, or a place below, to see what I got up to.</p>
   <ul class="chips" id="chips"></ul>
   <div class="maps">
@@ -571,13 +743,14 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
 </style>
 <section class="band slc" id="slc">
  <div class="wrap">
-  <h2 class="fx">My Salt Lake picks</h2>
+  <details class="slcd"><summary><span>My Salt Lake picks</span><small>Where I&#39;d take you if you were in town</small></summary>
   <p style="margin-top:14px;font-size:19px;color:var(--soft)">If you're ever in town, this is where I'd take you. Trust me on these!</p>
   <div class="picks">
    <a class="pick tile" href="https://www.google.com/maps/search/?api=1&query=Bar+Nohm+165+W+900+S+Salt+Lake+City+UT"><div class="ph"><img src="img/barnohm.webp" alt="Cocktails with a friend at Bar Nohm" loading="lazy" style="object-position:50% 50%"><span class="pin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><em>Open in Maps</em></span></div><div class="tx"><b>Bar Nohm</b><p>Cocktails, plus Korean and Japanese small plates in Central 9th.</p><span class="go">View on map</span></div></a>
    <a class="pick tile" href="https://www.google.com/maps/search/?api=1&query=Neighbors+Bar+430+E+900+S+Salt+Lake+City+UT"><div class="ph"><img src="img/neighbors.webp" alt="Ribeye over crinkle-cut fries at Neighbors" loading="lazy" style="object-position:50% 92%"><span class="pin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><em>Open in Maps</em></span></div><div class="tx"><b>Neighbors</b><p>Great cocktails on a budget and a 12 oz ribeye that's a steal. Order it rare!</p><span class="go">View on map</span></div></a>
    <a class="pick tile" href="https://www.google.com/maps/search/?api=1&query=Takashi+Salt+Lake+City+UT"><div class="ph"><img src="img/takashi.webp" alt="A sushi roll at Takashi" loading="lazy" style="object-position:50% 50%"><span class="pin-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><em>Open in Maps</em></span></div><div class="tx"><b>Takashi</b><p>My go-to for omakase. Sit at the bar and let them surprise you!</p><span class="go">View on map</span></div></a>
   </div>
+ </details>
  </div>
 </section>
 
@@ -593,7 +766,7 @@ p{margin:0 0 .9em;max-width:64ch}a{color:inherit}img{max-width:100%}
  <div class="wrap">
   <div class="cg">
    <div><h2 class="fx">Let's talk.</h2><p style="margin-top:16px">I'm looking for product management, technical program management and customer success roles. In order of preference: remote, Salt Lake City, London, New York, the Bay Area or Seattle. If you're building something people rely on, I'd love to hear about it.</p></div>
-   <div><div class="btns"><a class="btn fill" href="mailto:theheidihatch@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div><div class="addr">theheidihatch@gmail.com<br>linkedin.com/in/heidi-hatch</div></div>
+   <div><div class="btns"><a class="btn fill" href="mailto:theheidihatch@gmail.com">Email me</a><a class="btn" href="files/Heidi_Hatch_Resume.pdf" download="Heidi_Hatch_Resume.pdf">Resume</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div><div class="addr">theheidihatch@gmail.com<br>linkedin.com/in/heidi-hatch</div></div>
   </div>
   <div class="foot"><span>Designed and built by Heidi Hatch, with Claude as my coding partner.</span><span>Dashboard demos use sample data only. Last updated December 2026.</span></div>
  </div>
@@ -663,26 +836,30 @@ if(RM)$$('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 
 /* course profile nav */
 {
- const stops=[['Start','#top'],['Work','#work'],['People','#people'],['Splits','#splits'],['Training','#about'],['Places','#places'],['Finish','#contact']];
+ const stops=[['Intro','#top'],['Work','#work'],['People','#people'],['Career','#splits'],['Life','#about'],['Places','#places'],['Contact','#contact']];
  const prof=$('#prof'),svg=$('#profsvg');const els=stops.map(([t,h],i)=>{const a=document.createElement('a');a.href=h;a.textContent=t;a.className=(i===3||i===5)?'x':(i===2?'y':'');prof.append(a);return a});
  const elev=[.55,.3,.62,.2,.5,.15,.7,.35,.58,.1,.45,.25,.6];let dot,path;
  function draw(){const W=prof.clientWidth,H=prof.clientHeight,top=4,bot=H-20;const p=elev.map((e,i)=>[i/(elev.length-1)*W,top+e*(bot-top)]);
   let d=`M${p[0]}`;for(let i=1;i<p.length;i++){const[x0,y0]=p[i-1],[x1,y1]=p[i];const m=(x0+x1)/2;d+=` C${m},${y0} ${m},${y1} ${x1},${y1}`}
   svg.innerHTML=`<path d="${d} L${W},${bot} L0,${bot}Z" fill="color-mix(in srgb, var(--pink) 18%, transparent)"/><path id="cp" d="${d}" fill="none" stroke="var(--pinkink)" stroke-width="2"/><circle id="runner" r="6" fill="var(--plum)" stroke="var(--pink)" stroke-width="3"/>`;
   dot=svg.querySelector('#runner');path=svg.querySelector('#cp');els.forEach((a,i)=>a.style.left=(8+i/(els.length-1)*(W-16))+'px');place()}
- function place(){if(!dot)return;const max=document.documentElement.scrollHeight-innerHeight;const k=max>0?scrollY/max:0;const pt=path.getPointAtLength(k*path.getTotalLength());dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
+ function ptAtX(x){const L=path.getTotalLength();let lo=0,hi=L;for(let n=0;n<24;n++){const m=(lo+hi)/2;if(path.getPointAtLength(m).x<x)lo=m;else hi=m}return path.getPointAtLength((lo+hi)/2)}
+ function place(){if(!dot)return;const max=document.documentElement.scrollHeight-innerHeight;const nav=prof.closest('nav').offsetHeight;
+  const xs=els.map(a=>parseFloat(a.style.left)||0);const tops=stops.map(([,h])=>{const t=document.querySelector(h);if(!t)return 0;const smt=parseFloat(getComputedStyle(t).scrollMarginTop)||0;return Math.min(max,Math.max(0,t.getBoundingClientRect().top+scrollY-Math.max(smt,nav)))});tops[0]=0;tops[tops.length-1]=Math.max(tops[tops.length-2]+1,Math.min(tops[tops.length-1],max));
+  const y=scrollY;let x=xs[0];if(y>=tops[tops.length-1]-1)x=xs[xs.length-1];else for(let i=0;i<tops.length-1;i++){if(y>=tops[i]&&y<tops[i+1]){const f=(y-tops[i])/Math.max(1,tops[i+1]-tops[i]);x=xs[i]+f*(xs[i+1]-xs[i]);break}}
+  const pt=ptAtX(x);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
   let cur=0;stops.forEach(([,h],i)=>{const t=document.querySelector(h);if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=i});els.forEach((a,i)=>a.classList.toggle('on',i===cur))}
  const ro2=new ResizeObserver(draw);ro2.observe(prof);addEventListener('scroll',place,{passive:true});
 }
 
 /* race reports: jump chips + gentle scale as each card leaves */
 {
- const cards=$$('.rr');$('#jump').innerHTML=cards.map(c=>`<li><a href="#${c.id}" style="--c:${c.style.getPropertyValue('--c')}"><i></i>${c.querySelector('h3').textContent.replace('Migrating to Pylon and automating the busywork','Pylon automations').replace('Getting dev and support on the same clock','The dev OLA').replace('The Command Center and Rep Boards','Command Center').replace('Replacing our support platform','New support platform').replace('Testing our AI support agent','AI agent QA')}</a></li>`).join('');
- if(!RM){const tick=()=>{for(const c of cards){const r=c.getBoundingClientRect();const k=Math.min(1,Math.max(0,(90-r.top)/(r.height)));c.style.transform=k>0?`scale(${1-k*.06})`:'';c.style.opacity=k>0?1-k*.5:''}};addEventListener('scroll',tick,{passive:true});tick()}
+ const cards=$$('.rr');$('#jump').innerHTML=cards.filter(c=>!c.closest('.moreproj')).map(c=>`<li><a href="#${c.id}" style="--c:${c.style.getPropertyValue('--c')}"><i></i>${c.querySelector('h3').textContent.replace('Migrating to Pylon and automating the busywork','Pylon automations').replace('Getting dev and support on the same clock','The dev OLA').replace('The Command Center and Rep Boards','Command Center').replace('Replacing our support platform','New support platform').replace('Testing our AI support agent','AI agent QA')}</a></li>`).join('');
+ if(!RM){const sc=cards.filter((c,i,a)=>!c.closest('.moreproj')&&a[i+1]&&!a[i+1].closest('.moreproj'));const tick=()=>{for(const c of sc){const r=c.getBoundingClientRect();const k=Math.min(1,Math.max(0,(90-r.top)/(r.height)));c.style.transform=k>0?`scale(${1-k*.06})`:'';c.style.opacity=k>0?1-k*.5:''}};addEventListener('scroll',tick,{passive:true});tick()}
 }
 
 /* exhibits */
-$('.reps').innerHTML='<i></i>'.repeat(5)+'<i class="o"></i>'.repeat(2);$('#g35').innerHTML=Array.from({length:35},(_,i)=>`<i class="${i===34?'o':''}"></i>`).join('');
+$('.reps').innerHTML='<i></i>'.repeat(5)+'<i class="o"></i>'.repeat(2);
 const ola=[['High-impact bugs picked up same day',55,90,100,'%'],['Dev first response within 1 business day',89,94,100,'%'],['To Do tickets 30+ days old',65,14,100,'%'],['Overdue dev tickets',59,33,70,''],['CS tickets past the OLA line',16,5,70,'']];
 $('#ola').innerHTML=ola.map(([l,a,b,m,u])=>{const lo=Math.min(a,b)/m*100,hi=Math.max(a,b)/m*100;return `<div><div class="lab"><span>${l}</span><b>${a}${u} → ${b}${u}</b></div><div class="tr"><i style="left:${lo}%;width:${hi-lo}%"></i><s style="left:${a/m*100}%"></s><u style="left:${b/m*100}%"></u></div></div>`}).join('');
 const bars=(id,rows,max)=>$(id).innerHTML=rows.map(([l,v,t,a])=>`<div class="r"><span>${l}</span><div class="b ${a?'a':''}" style="width:${v/max*100}%"></div><span class="v">${t}</span></div>`).join('');
@@ -733,9 +910,10 @@ function drawMap(id,m,gaps){const svg=$(id);svg.setAttribute('viewBox',`-1 -1 ${
  for(const[k,[x,y]]of Object.entries(m.p)){const o=pinOwner[k];if(!o)continue;s+=`<g class="pin" data-k="${o}" tabindex="0" role="button" aria-label="${P.find(p=>p.k===o).t}"><circle class="h" cx="${x}" cy="${y}" r="1.1"/><circle class="c" cx="${x}" cy="${y}" r="1.1"/></g>`}
  svg.innerHTML=s}
 drawMap('#mapna',MAP.na,true);drawMap('#mapeu',MAP.eu,false);
-$('#chips').innerHTML=P.map(p=>`<li><button type="button" data-k="${p.k}" aria-pressed="false">${p.t.replace(' and Monaco','').replace('Ireland and Wales','Ireland & Wales')}</button></li>`).join('');
+const FAV=['scotland', 'iceland', 'denmark', 'canada', 'michigan', 'idaho'];$('#chips').innerHTML=[...P].sort((a,b)=>(FAV.indexOf(b.k)>-1)-(FAV.indexOf(a.k)>-1)).map(p=>`<li${FAV.includes(p.k)?'':' class="xtra"'}><button type="button" data-k="${p.k}" aria-pressed="false">${p.t.replace(' and Monaco','').replace('Ireland and Wales','Ireland & Wales')}</button></li>`).join('')+`<li class="morechip"><button type="button" id="allplaces" aria-expanded="false">+ ${P.length-FAV.length} more places</button></li>`;
+$('#allplaces').onclick=e=>{const o=$('#chips').classList.toggle('all');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Show fewer':'+ '+(P.length-FAV.length)+' more places'};
 let curK='';
-function show(k){if(k===curK)return;curK=k;const p=P.find(x=>x.k===k);const st=$('#story');
+function show(k){if(k===curK)return;curK=k;{const b=$('#chips button[data-k="'+k+'"]');if(b&&b.closest('.xtra'))$('#chips').classList.add('all')}const p=P.find(x=>x.k===k);const st=$('#story');
  $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$$('.pin').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
  $('#stitle').textContent=p.t;$('#stext').textContent=p.s;
  $('#sphotos').innerHTML=p.ph.length?`<div class="strip" id="strip">${p.ph.map(n=>n.startsWith('vid:')?`<figure style="--ar:9/16"><video src="img/${n.slice(4)}.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#2b0f37" aria-label="${CAP[n.slice(4)]||p.t+' video'}"></video></figure>`:`<figure data-n="${n}"><img src="img/${n}.webp" alt="${CAP[n]||p.t}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></figure>`).join('')}</div>`:`<div class="noph">${p.t.replace(', Alaska','').replace(', Canada','')}</div>`;
@@ -758,11 +936,11 @@ show('scotland');
  const SEL='#sphotos figure, .season .m, .piano, .duo .px, .px';
  const itemOf=t=>{if(t.closest('a,button,#demo,#lb,.pick'))return null;return t.closest('#sphotos figure')||t.closest('.season .m, .piano, .px')};
  const groupOf=it=>{if(it.closest('#sphotos'))return $$('#sphotos figure');if(it.closest('.season'))return $$('.season .m');if(it.closest('.duo'))return $$('.duo .px');return [it]};
- const mediaOf=it=>{const v=it.querySelector('video');if(v)return{v:1,src:v.getAttribute('src'),alt:v.getAttribute('aria-label')||''};const im=it.querySelector('img');if(im)return{src:im.getAttribute('src'),alt:im.alt||it.dataset.alt||''};if(it.dataset.src)return{src:it.dataset.src,alt:it.dataset.alt||''};return null};
+ const mediaOf=it=>{const v=it.querySelector('video');if(v)return{v:1,src:v.getAttribute('src'),poster:v.getAttribute('poster'),alt:v.getAttribute('aria-label')||''};const im=it.querySelector('img');if(im)return{src:im.getAttribute('src'),alt:im.alt||it.dataset.alt||''};if(it.dataset.src)return{src:it.dataset.src,alt:it.dataset.alt||''};return null};
  function render(){const m=mediaOf(list[idx]);if(!m)return;st.innerHTML='';let el;
-  if(m.v){el=document.createElement('video');el.src=m.src;el.controls=true;el.autoplay=true;el.loop=true;el.playsInline=true;el.setAttribute('aria-label',m.alt)}
+  if(m.v){el=document.createElement('video');el.setAttribute('playsinline','');el.playsInline=true;el.controls=true;el.loop=true;el.preload='auto';if(m.poster)el.poster=m.poster;el.src=m.src;el.setAttribute('aria-label',m.alt);st.append(el);const pl=el.play();if(pl&&pl.catch)pl.catch(()=>{el.muted=true;el.play().catch(()=>{})})}
   else{el=new Image();el.src=m.src;el.alt=m.alt}
-  st.append(el);if(m.alt&&!/ video$/.test(m.alt)){const p=document.createElement('p');p.textContent=m.alt;st.append(p)}
+  if(!m.v)st.append(el);if(m.alt&&!/ video$/.test(m.alt)){const p=document.createElement('p');p.textContent=m.alt;st.append(p)}
   const many=list.length>1;lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=many?'':'none';ct.textContent=many?(idx+1)+' / '+list.length:''}
  function open(it){list=groupOf(it).filter(mediaOf);idx=Math.max(0,list.indexOf(it));last=document.activeElement;
   $$('video').forEach(v=>{if(!lb.contains(v)&&!v.muted){v.muted=true;const b=$('#snd');if(b)b.textContent='Play with sound'}});
@@ -779,7 +957,33 @@ show('scotland');
 /* phone: race report stories fold away behind a button */
 {document.querySelectorAll('.rr .legs').forEach(l=>{const a=l.closest('.rr'),b=document.createElement('button');b.type='button';b.className='more';b.setAttribute('aria-expanded','false');b.textContent='Read the full story';
  b.onclick=()=>{const o=a.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read the full story'};l.before(b)});
- document.querySelectorAll('.season,.picks').forEach(g=>{const h=document.createElement('span');h.className='swipe';h.textContent='Swipe for more';g.after(h)});}
+ document.querySelectorAll('.season,.picks,.qg').forEach(g=>{const h=document.createElement('span');h.className='swipe';h.textContent='Swipe for more';g.after(h)});}
+
+/* open folded sections when a link points inside them */
+{const op=()=>{const t=location.hash&&document.querySelector(location.hash);if(t){const d=t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView()}}};addEventListener('hashchange',op);op();}
+
+/* interactive exhibits: spec board + automations */
+{
+ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const tabs=root=>{const bs=[...root.querySelectorAll('.xtabs button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));root.querySelectorAll('.xpane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)})};
+ tabs($('#spec'));tabs($('#auto'));
+ const AUTO=[["Spam filtering and intake routing", "2 rules", 12791, "A new ticket is created", ["Bounce, auto-reply or mail-server rejection", "Or: no support tier and a known spam subject", "Otherwise: a real email, Slack, chat, form or Teams message"], ["Junk: tag it and close it, no one assigned", "Real tickets: set status to New and assign the L1 team"], "A spoofing attack on our support address flooded the inbox with bounce-backs and spam. Reps were clearing junk by hand before they could reach real clients."], ["Tiered SLA assignment", "9 rules", 10350, "A ticket is created, or its priority changes", ["Account support tier (1–3)", "× priority (urgent to low)", "× channel (chat, Slack/Teams, email)"], ["Apply the matching SLA policy, 1 of 36"], "One flat SLA didn't fit. First-response targets now differ by channel (under 20 minutes on Slack and Teams, under 4 hours by email) and by tier, counted in support hours only."], ["Shift handoff when a rep is out", "2 rules", 2270, "A customer replies on a ticket", ["Reply comes outside the assigned shift's hours", "Ticket belongs to an L1 team", "Assigned rep is out of office"], ["Move it to the other shift's team", "Round-robin it to a rep who's on shift"], "Replies sat with reps who were off shift until the next day. Now they reach whoever is working."], ["Customer follow-up and auto-close", "Chat", 1418, "A chat ticket moves to Waiting on Customer", ["Still waiting, no reply after 24 hours (checked before each step)"], ["Send a friendly check-in from the bot", "No reply 24 hours later: close the ticket"], "Reps had to remember to chase customers who went quiet, and resolved tickets piled up in the open queue."], ["Stalled dev ticket reminder", "1 rule", 948, "A ticket moves to At Dev Support", ["Still there after 5 days", "No one on our team has messaged the client"], ["Move it back to Waiting on You", "Slack the owner a checklist: update the client, get an ETA from dev, move it back"], "Tickets escalated to engineering went quiet, and clients went days without an update."]];
+ const TH=[["Inbox & routing", [18, 5, 3, 2], ["Team inboxes plus a catch-all", "Merge tickets", "Teams, sub-teams and round robin"]], ["Integrations", [4, 3, 3, 3], ["Two-way Jira links", "Session recording on every ticket", "Microsoft Teams (next up)"]], ["SLAs & automation", [4, 5, 3, 1], ["SLA table by tier, priority and channel", "No-code triggers like Pylon's", "Auto-close bounces and auto-replies"]], ["AI", [1, 0, 1, 4], ["One-click Summarize and Draft a reply", "AI assistant anywhere in the desk (partly)", "Outage alert when tickets match (not yet)"]], ["Notifications", [2, 1, 0, 0], ["Every alert fires, every channel", "12 sounds with volume control"]], ["Reporting", [2, 1, 0, 0], ["Report filters and metric definitions"]], ["Look, admin and other", [11, 2, 2, 4], ["Customer portal permissions", "Dark mode and brand colors", "Beta rollout to a few clients (deferred)"]]],DECS=[["Launch a week early", "Went live with 26 items still open and 17 awaiting a final retest.", "Testing went well, and the last two weeks of December were too hectic to launch. Feedback keeps flowing after go-live."], ["A soft launch instead of a client beta", "We tested with a test account, then turned the new desk on alongside Pylon. Only the team lead and I answered clients in the new desk, so no one got duplicate replies. Once it ran smoothly, every rep moved over that afternoon.", "It gave us a real-world test without making a few clients guinea pigs, and it kept the launch on schedule."], ["Skip the channel-setup page for launch", "Client Slack channels are added to the desk automatically, so a page to customize them could wait.", "Launch was time sensitive: the desk needed to be running before the holidays and running smoothly before our Pylon contract ends early next year."], ["Keep every Slack message, alert only on real ones", "Every client message becomes a ticket, but reps only get pinged when it needs action.", "Nothing from a client gets lost, and reps aren't interrupted by thank-yous, emojis, one-word replies, accidental messages or clients' teammates talking to each other in the channel."]],G=[["Build starts · Nov 1", 305, 305, "m", ""], ["Staging tests", 310, 337, "", ""], ["Requirements", 321, 336, "", ""], ["Feedback rounds", 321, 336, "", ""], ["Whole-team testing", 328, 336, "", ""], ["Pre-launch QA · Dec 3", 337, 337, "m", ""], ["Go-live · Dec 4", 338, 338, "m", ""], ["Original plan · ~Dec 10–11", 344, 345, "ghost", ""]];
+ {const d0=304,d1=349,pc=d=>((d-d0)/(d1-d0)*100).toFixed(2)+'%';
+  $('#gantt').innerHTML=G.map(g=>`<div class="gr"><span>${g[0]}</span><div class="tr"><i class="bar ${g[3]}" style="left:${pc(g[1])};${g[3]==='m'?'':'width:calc('+pc(g[2]+1)+' - '+pc(g[1])+')'}">${g[4]?`<small>${g[4]}</small>`:''}</i></div></div>`).join('')+`<div class="ax"><span></span><div>${[[305,'Nov 1'],[315,'Nov 11'],[325,'Nov 21'],[335,'Dec 1'],[345,'Dec 11']].map(x=>`<i style="left:${pc(x[0])}">${x[1]}</i>`).join('')}</div></div>`;}
+ {const tb=$('#themes');tb.innerHTML=TH.map((t,i)=>{const n=t[1].reduce((a,b)=>a+b,0);return `<button type="button" aria-pressed="false"><span>${esc(t[0])}</span><span class="sb" aria-hidden="true">${t[1].map((v,k)=>v?`<i class="s${k+1}" style="flex:${v}"></i>`:'').join('')}</span><span class="n">${t[1][0]+t[1][1]} of ${n}</span></button>`}).join('');
+  const lab=['shipped','in final retest','partly built','not built yet'];
+  const pickT=i=>{[...tb.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const t=TH[i];$('#tdet').innerHTML=`<b>${esc(t[0])}</b>: ${t[1].map((v,k)=>v?v+' '+lab[k]:'').filter(Boolean).join(', ')}<ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
+  [...tb.children].forEach((b,i)=>b.onclick=()=>pickT(i));pickT(0);}
+ $('#qch').innerHTML=[['Feedback button',47],['Slack threads',24],['Team QA rounds',13],['Dev list',1]].map(r=>`<div class="r"><span>${r[0]}</span><i class="b a" style="width:${Math.max(2,r[1]/47*100)}%"></i><span class="v">${r[1]}</span></div>`).join('');
+ $('#qwk').innerHTML=[['Nov 13–19',30],['Nov 20–26',26],['Nov 27–Dec 3',29]].map(w=>`<div><b>${w[1]}</b><i style="height:${w[1]/30*100}%"></i>${w[0]}</div>`).join('');
+ $('#decs').innerHTML=DECS.map(d=>`<div><b>${esc(d[0])}</b>${esc(d[1])}<em>Why</em>${esc(d[2])}</div>`).join('');
+ const al=$('#alist');al.innerHTML=AUTO.map((a,i)=>`<li><button type="button" aria-pressed="false">${esc(a[0])}<small>${a[2].toLocaleString()} runs</small></button></li>`).join('');
+ const pick=i=>{const a=AUTO[i];[...al.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#rule').innerHTML=`<div class="rt"><b>${esc(a[0])}</b><span>${a[1]} · ${a[2].toLocaleString()} runs</span></div><div class="blk w"><span class="k">WHEN</span><p>${esc(a[3])}</p></div><div class="blk i"><span class="k">IF</span><ul>${a[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="blk t"><span class="k">THEN</span><ul>${a[5].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="why"><b>Problem it solved:</b> ${esc(a[6])}</div>`};
+ [...al.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+ {const S=[["Intake", "A rep read every new email to spot spam and bounce-backs, then closed them by hand", "Spam and bounce-backs are tagged and closed on arrival; real tickets go straight to the L1 team"], ["Assignment", "A lead picked a rep for every ticket by hand", "Round robin assigns it to the next rep on the team"], ["SLA", "Every ticket got the same SLA, or a rep set one by hand", "The SLA is set by the client's support tier and the issue's priority"], ["Off-shift reply", "A client's reply sat with a rep who'd gone off shift until the next day", "Reassigns to the team on shift, so someone answers right away"], ["Dev escalation", "Reps had to remember to check tickets waiting on engineering and update the client, so some went days without news", "After 5 quiet days the ticket comes back to the rep with a Slack checklist: update the client, get an ETA from dev, send it back"], ["Quiet client", "A rep had to remember to follow up when a client stopped replying, then close the ticket by hand once they no longer needed help", "The bot checks in after 24 hours, then closes the ticket a day later if the client doesn't need more help"]];$('#lanes').innerHTML='<div class="lh"><span>Step</span><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"/></svg>Before: a person had to do it</span><span><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>After: it just happens</span></div>'+S.map(s=>`<div class="lr"><b>${s[0]}</b><p class="lb4">${s[1]}</p><p class="la">${s[2]}</p></div>`).join('');}
+}
 </script>
 </body>
 </html>
