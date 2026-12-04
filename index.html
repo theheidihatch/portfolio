@@ -194,6 +194,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 .xtabs button:hover::after{opacity:1;animation:sheen .9s ease}
 @keyframes xglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 0%,transparent),0 4px 12px color-mix(in srgb,var(--a) 18%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 22%,transparent),0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}}
 @media(prefers-reduced-motion:reduce){.xtabs button{animation:none}}
+details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -660,8 +661,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
    <figure><div class="tile m px" data-src="img/naika.webp" data-alt="Naïka live at The Novo, Los Angeles"></div><figcaption><b>Live music</b>I will absolutely travel for a good show! This year I saw Naïka live in Los Angeles and Jessie Reyez in Oakland, two of my current favorites.</figcaption></figure>
    <figure class="rd"><div class="tile m px" data-pos="50% 70%" data-src="img/ca-book.webp" data-alt="Reading Red Rising at Newport Beach"></div><figcaption><b>Reading</b>I loved books growing up, lost the habit for a while, and found my way back this year. Mostly audiobooks on long runs, plus the occasional paperback on the beach. <a class="gr" href="https://www.goodreads.com/user/show/192567074-heidi" target="_blank" rel="noopener">See what I'm reading on Goodreads</a></figcaption></figure>
   </div>
-  <div class="races">
-   <h3 class="fx">Race calendar</h3>
+  <details class="earlyd racesd"><summary><span>Race calendar</span><small>From the St. George Marathon to my first IRONMAN 70.3</small></summary><div class="races">
    <ol>
     <li class="done"><span class="when">2026</span><b>St. George Marathon</b><span class="what">Finished</span></li>
     <li><span class="when">Spring 2027</span><b>Canyonlands Half Marathon</b><span class="what">Goal: sub-2:00</span></li>
@@ -669,7 +669,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
     <li><span class="when">July 2027</span><b>Echo Triathlon</b><span class="what">Olympic distance, tune-up race</span></li>
     <li class="main"><span class="when">Aug 2027</span><b>IRONMAN 70.3 Utah</b><span class="what">The A race</span></li>
    </ol>
-  </div>
+  </div></details>
   <details class="earlyd"><summary><span>Earlier chapters</span><small>Piano, rugby and river guiding</small></summary>
 <div class="early">
    <div class="tile m piano"><video src="img/piano-full.mp4" poster="img/piano-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Performing a full piano piece on stage"></video><button type="button" id="snd">Play with sound</button></div>
@@ -716,16 +716,16 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 <section class="band places" id="places">
  <div class="wrap">
   <h2 class="fx">Places I&#39;ve been</h2>
-  <p class="lead">Pink means I've been there. The pins are the stories: pick one, or a place below, to see what I got up to.</p>
+  <p class="lead">Travel is one of my favorite ways to learn. I've lived in four states, I lead a support team in the Philippines across two shifts, and I'm open to relocating for the right role. Everything in pink is somewhere I've been.</p>
   <ul class="chips" id="chips"></ul>
   <div class="maps">
    <div class="mapbox"><h4>North America</h4><svg id="mapna" role="img" aria-label="Dot map of North America with the US and Canada lit up"></svg></div>
    <div class="mapbox"><h4>Europe</h4><svg id="mapeu" role="img" aria-label="Dot map of Europe with visited countries lit up"></svg></div>
   </div>
-  <div class="story" id="story" aria-live="polite">
+  <details class="slcd placesd" id="placesd"><summary><span>Photos and stories</span><small>Open here, or tap any place or purple pin above</small></summary><div class="story" id="story" aria-live="polite">
    <div class="sv" id="sphotos"></div>
    <div class="sv"><h3 id="stitle"></h3><p id="stext"></p><div class="scount" id="scount"></div><div class="snav" id="snav"><button type="button" id="sprev" aria-label="Previous photo">‹</button><button type="button" id="snext" aria-label="Next photo">›</button></div></div>
-  </div>
+  </div></details>
  </div>
 </section>
 
@@ -920,7 +920,7 @@ drawMap('#mapna',MAP.na,true);drawMap('#mapeu',MAP.eu,false);
 const FAV=['scotland', 'iceland', 'denmark', 'canada', 'michigan', 'idaho'];$('#chips').innerHTML=[...P].sort((a,b)=>(FAV.indexOf(b.k)>-1)-(FAV.indexOf(a.k)>-1)).map(p=>`<li${FAV.includes(p.k)?'':' class="xtra"'}><button type="button" data-k="${p.k}" aria-pressed="false">${p.t.replace(' and Monaco','').replace('Ireland and Wales','Ireland & Wales')}</button></li>`).join('')+`<li class="morechip"><button type="button" id="allplaces" aria-expanded="false">+ ${P.length-FAV.length} more places</button></li>`;
 $('#allplaces').onclick=e=>{const o=$('#chips').classList.toggle('all');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Show fewer':'+ '+(P.length-FAV.length)+' more places'};
 let curK='';
-function show(k){if(k===curK)return;curK=k;{const b=$('#chips button[data-k="'+k+'"]');if(b&&b.closest('.xtra'))$('#chips').classList.add('all')}const p=P.find(x=>x.k===k);const st=$('#story');
+function show(k){$('#placesd').open=true;if(k===curK)return;curK=k;{const b=$('#chips button[data-k="'+k+'"]');if(b&&b.closest('.xtra'))$('#chips').classList.add('all')}const p=P.find(x=>x.k===k);const st=$('#story');
  $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$$('.pin').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
  $('#stitle').textContent=p.t;$('#stext').textContent=p.s;
  $('#sphotos').innerHTML=p.ph.length?`<div class="strip" id="strip">${p.ph.map(n=>n.startsWith('vid:')?`<figure style="--ar:9/16"><video src="img/${n.slice(4)}.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#2b0f37" aria-label="${CAP[n.slice(4)]||p.t+' video'}"></video></figure>`:`<figure data-n="${n}"><img src="img/${n}.webp" alt="${CAP[n]||p.t}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></figure>`).join('')}</div>`:`<div class="noph">${p.t.replace(', Alaska','').replace(', Canada','')}</div>`;
@@ -931,7 +931,7 @@ $('#sprev').onclick=()=>scrollStrip(-1);$('#snext').onclick=()=>scrollStrip(1);
 $('#story').addEventListener('keydown',e=>{if(e.key==='ArrowRight')scrollStrip(1);if(e.key==='ArrowLeft')scrollStrip(-1)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&(t.matches('#chips button')||t.classList.contains('pin')))show(t.dataset.k)});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t.dataset.k)}});
-show('scotland');
+$('#placesd').addEventListener('toggle',e=>{if(e.target.open&&!curK)show(FAV[0])});
 }
 
 /* lightbox: click any photo or video to see it bigger */
