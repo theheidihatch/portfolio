@@ -381,7 +381,9 @@ summary,.zoomable,.pin{cursor:pointer}
 .seg button[aria-pressed=true]{background:#8a1f63;color:#fff}
 .dbar .r{display:flex;gap:12px;align-items:center;color:#fff;font-size:14px}.dbar a{color:#ffd6ec}
 #dclose{font:inherit;font-weight:700;min-height:42px;padding:8px 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff}
-#demo .frames{position:relative;min-height:0}#demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:16px;background:#fff;visibility:hidden}#demo iframe.on{visibility:visible}
+#demo .frames{position:relative;min-height:0}#demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:16px;background:#fff;visibility:hidden}
+#demo .frames{overflow:hidden;border-radius:16px;background:#fff}
+@media(min-width:900px){#demo iframe{width:125%;height:125%;transform:scale(.8);transform-origin:0 0;border-radius:0}}#demo iframe.on{visibility:visible}
 @media(max-width:860px){.rbody,.intro{grid-template-columns:minmax(0,1fr)}.rhead{grid-template-columns:minmax(0,1fr)}.badge{text-align:left}}
 @media(max-width:440px){.mini .body{grid-template-columns:minmax(0,1fr)}.mini nav{display:none}.mini .k4{grid-template-columns:repeat(2,minmax(0,1fr))}.legs div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
@@ -430,12 +432,12 @@ summary,.zoomable,.pin{cursor:pointer}
    </div>
   </article>
   <article class="rr lt" id="leg7" style="--c:#f3dcea;--k:#2c0f35;--a:#7a1f5c">
-   <div class="rhead"><div><div class="k">Customer success</div><h3 class="fx">Spotting at-risk accounts early</h3><div class="sub">Health checks across my ~30-account SMB book</div></div><div class="badge"><b>2 → 23</b><span>active days a month for a client who&#39;d stopped logging in</span></div></div>
+   <div class="rhead"><div><div class="k">Customer success</div><h3 class="fx">Spotting at-risk accounts early</h3><div class="sub">Health checks and outreach across a 60+ account book</div></div><div class="badge"><b>2 → 23</b><span>active days a month for a client who&#39;d stopped logging in</span></div></div>
    <div class="rbody">
     <div class="legs">
      <div><b>The problem</b><p>In mid-2025, our SMB accounts lost their dedicated account manager, and I became their main point of contact. There was no system for spotting which customers weren't getting value until they cancelled.</p></div>
-     <div><b>What I did</b><p>I built a recurring health check for my ~30 accounts: every 1–2 weeks I tracked days active, time in the app, stalled tickets, progress on each customer's goals, and how long since their last order. When the signals dropped, I reached out by phone, email and short walkthroughs.</p></div>
-     <div><b>The result</b><p>71 health checks logged in two months, plus 121 recorded client calls with 44 companies. A client who'd stopped logging in went from 2 to 23 active days a month, and a frustrated founder became a customer champion and reference.</p></div>
+     <div><b>What I did</b><p>I was the main contact for 64 accounts, most of them SMB. I built a recurring health check that tracked days active, time in the app, stalled tickets, progress on each customer's goals and how long since their last order, and reached out by phone, email and short walkthroughs when the signals dropped. I also wrote churn post-mortems to find patterns across accounts.</p></div>
+     <div><b>The result</b><p>71 health checks logged in two months, 90+ check-in emails and 120 recorded client calls. A client who'd stopped logging in went from 2 to 23 active days a month, and a frustrated founder became a customer champion and reference.</p></div>
     </div>
     <div class="ex tile wide" id="health">
      <div class="xtabs" role="tablist"><button role="tab" aria-selected="true" data-t="card">A health check</button><button role="tab" aria-selected="false" data-t="play">My playbook</button><button role="tab" aria-selected="false" data-t="turn">Turnarounds</button></div>
