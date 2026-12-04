@@ -220,6 +220,7 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
 #cur.dot::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(232,138,196,.85) 0 35%,rgba(232,138,196,.25) 60%,rgba(232,138,196,0) 72%)}
 #cur.dot.big{width:30px;height:30px;margin:-15px 0 0 -15px}
 #cur.dot .glow{inset:-40%;filter:blur(8px)}
+summary,.zoomable,.pin{cursor:pointer}
 </style>
 </head>
 <body>
@@ -854,7 +855,7 @@ if(FINE&&!RM){
  const cur=$('#cur');if(CURSOR_STYLE==='flower')document.documentElement.classList.add('cur');else cur.classList.add('dot');
  $('#petals').innerHTML=[0,72,144,216,288].map(a=>`<ellipse rx="5.6" ry="9" cy="-8" transform="rotate(${a})" fill="#e88ac4" stroke="#4b1d5e" stroke-width="1"/>`).join('');
  let x=-99,y=-99,tx=-99,ty=-99,rot=0,vel=0,px0=-99,py0=-99;const sc=document.createElement('canvas');sc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98';document.body.append(sc);const sx=sc.getContext('2d');let sparks=[];const fit=()=>{sc.width=innerWidth*devicePixelRatio;sc.height=innerHeight*devicePixelRatio;sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
- addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;const t=e.target.closest('a,button,.px,.pin,video,.pick,[role=button]');cur.classList.toggle('big',!!t)},{passive:true});
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.style.opacity=1;const t=e.target.closest('a,button,summary,label,input,select,[role=button],[role=tab],[tabindex]:not([tabindex="-1"]),.zoomable,.px,.pin,video,.pick');cur.classList.toggle('big',!!t)},{passive:true});
  document.addEventListener('pointerleave',()=>cur.style.opacity=0);$$('#demo iframe').forEach(f=>f.addEventListener('pointerenter',()=>cur.style.opacity=0));
  const loop=()=>{const dx=tx-x,dy=ty-y;x+=dx*.25;y+=dy*.25;const sp=Math.hypot(tx-px0,ty-py0);px0=tx;py0=ty;vel=Math.min(60,vel*.92+sp*.35);rot+=vel+(cur.classList.contains('big')?2:0);cur.style.transform=`translate(${x}px,${y}px)`;cur.querySelector('svg').style.rotate=rot+'deg';
   if(vel>38&&Math.random()<.5){sparks.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,l:1,r:14+Math.random()*14,c:Math.random()<.5?'255,216,74':'232,138,196'})}
