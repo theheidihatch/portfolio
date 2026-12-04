@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heidi Hatch</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="description" content="Heidi Hatch: Customer Support Manager at Luminous, moving into product. Case studies from my work, the people I coach, and where I've been.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 .qa b{display:block;font-size:16px;margin-bottom:8px}.qa em{display:block;font-style:normal;font-weight:700;font-size:12px;color:#8a6a8e;margin-top:8px}
 .roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:r}
 .roll li{background:#fff;color:#2c0f35;border-radius:14px;padding:16px;font-size:14px;line-height:1.45;position:relative;border-top:5px solid var(--a)}
-.roll li:last-child{background:var(--a);color:#fff}
+.roll li:last-child{background:var(--a);color:#fff}.roll.play li:last-child{background:#fff;color:#2c0f35}
 .roll .d{display:block;font-weight:800;font-size:13px;opacity:.75}.roll b{display:block;font-size:16px;margin:4px 0 6px}
 .auto{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,2.6vw,30px);align-items:start}
 .alist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -195,6 +195,26 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 @keyframes xglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 0%,transparent),0 4px 12px color-mix(in srgb,var(--a) 18%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 22%,transparent),0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}}
 @media(prefers-reduced-motion:reduce){.xtabs button{animation:none}}
 details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px}
+
+.hc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.6vw,30px);align-items:start}
+.hcard{background:#fff;color:#2c0f35;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(44,15,53,.12)}
+.ht{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.ht b{font-size:18px}
+.risk{background:#ffebe6;color:#bf2600;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.sd{margin-left:auto;background:#ffd84a;color:#2a1f00;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hm div{background:#f7f0f6;border-radius:10px;padding:10px 12px}
+.hm small,.hg small,.hn small{display:block;font-size:12px;font-weight:700;color:#8a6a8e;margin-bottom:2px}
+.hm b{font-size:20px}.hm em{font-style:normal;font-size:13px;font-weight:700;margin-left:6px;color:#6b4a70}.hm em.dn{color:#bf2600}
+.hg{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hg small{width:100%}
+.g{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}.g.y{background:#e3fcef;color:#006644}.g.n{background:#fff4d6;color:#7a5200}
+.hn{margin-top:12px;padding-top:12px;border-top:1px solid #eee;font-size:14px}
+.sig{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sig li{background:rgba(255,255,255,.55);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}.sig b{display:block;font-size:15px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl>div{background:#fff;color:#2c0f35;border-radius:14px;padding:16px 18px}.fl b{display:block;font-size:16px;margin-bottom:10px}.fl span{display:block;margin-top:10px;font-size:14px;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:8px}.dots i{width:30px;height:30px;border-radius:50%}
+.dots i.ch,.leg i.ch{background:#d9cfdb;border:0}.dots i.ac,.leg i.ac{background:var(--a);border:0}
+@media(max-width:900px){.hc,.fl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -254,7 +274,7 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
     <p>I'm looking for my next role in product management, technical program management or customer success: anywhere I can own the customer relationship, turn feedback into clear requirements and priorities, and see it through to what ships.</p>
     <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="files/Heidi_Hatch_Resume.pdf" download="Heidi_Hatch_Resume.pdf">Download my resume</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div>
    </div>
-   <div class="shot px" data-src="img/headshot.webp" data-alt="Graduation photos under the redbud blossoms"></div>
+   <div class="shot px" data-src="img/headshot.webp" data-alt="My graduation photo, BYU, 2024"></div>
 
   </div>
    <div class="srow">
@@ -361,7 +381,7 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
 </style>
 <section class="band" id="work">
  <div class="wrap">
-  <div class="intro"><h2 class="fx">Case studies</h2><p>My four strongest projects, each told the same way: the problem, what I did and the result. The Command Center story includes two live demos you can click through: the manager view and a rep's view.</p></div>
+  <div class="intro"><h2 class="fx">Case studies</h2><p>My five strongest projects, each told the same way: the problem, what I did and the result. The Command Center story includes two live demos you can click through: the manager view and a rep's view.</p></div>
   <ul class="jump" id="jump"></ul>
 
   <article class="rr lt" id="leg1" style="--c:#f6cbe3;--k:#2c0f35;--a:#8a1f63">
@@ -400,6 +420,42 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
      <div class="mini" role="button" tabindex="0" data-v="cc" style="cursor:pointer" aria-label="Preview of the Command Center with sample data"><div class="top"><span>Command Center · Today</span><span class="tag">Sample data</span></div><div class="body"><nav><b>Start here</b><span>Queue</span><span>Escalations</span><span>OLA trial</span><span>Team</span><span>Reports</span></nav><div class="main"><div class="k4"><div><b>5</b>top tasks</div><div><b>3</b>at risk</div><div><b>2</b>to approve</div><div><b>1</b>escalated</div></div><div class="q"><div><span>Client 4 · sync error on POs</span><em>SLA 2h</em></div><div><span>Client 11 · missing SKUs</span><em>SLA 5h</em></div><div><span>Client 2 · invoice question</span><em>SLA 1d</em></div></div></div></div></div>
      <div class="views"><button type="button" class="vbtn" data-v="cc">Try the manager view</button><button type="button" class="vbtn" data-v="rb">Try the rep view</button></div>
      <small>Fully clickable demos. Every name and number is sample data.</small>
+    </div>
+   </div>
+  </article>
+  <article class="rr lt" id="leg7" style="--c:#f3dcea;--k:#2c0f35;--a:#7a1f5c">
+   <div class="rhead"><div><div class="k">Customer success</div><h3 class="fx">Spotting at-risk accounts early</h3><div class="sub">Health checks across my ~30-account SMB book</div></div><div class="badge"><b>2 → 23</b><span>active days a month for a client who&#39;d stopped logging in</span></div></div>
+   <div class="rbody">
+    <div class="legs">
+     <div><b>The problem</b><p>In mid-2025, our SMB accounts lost their dedicated account manager, and I became their main point of contact. There was no system for spotting which customers weren't getting value until they cancelled.</p></div>
+     <div><b>What I did</b><p>I built a recurring health check for my ~30 accounts: every 1–2 weeks I tracked days active, time in the app, stalled tickets, progress on each customer's goals, and how long since their last order. When the signals dropped, I reached out by phone, email and short walkthroughs.</p></div>
+     <div><b>The result</b><p>71 health checks logged in two months, plus 121 recorded client calls with 44 companies. A client who'd stopped logging in went from 2 to 23 active days a month, and a frustrated founder became a customer champion and reference.</p></div>
+    </div>
+    <div class="ex tile wide" id="health">
+     <div class="xtabs" role="tablist"><button role="tab" aria-selected="true" data-t="card">A health check</button><button role="tab" aria-selected="false" data-t="play">My playbook</button><button role="tab" aria-selected="false" data-t="turn">Turnarounds</button></div>
+     <div class="xpane" data-p="card">
+      <div class="hc">
+       <div class="hcard">
+        <div class="ht"><b>Client 7</b><span class="risk">At risk</span><span class="sd">Sample data</span></div>
+        <div class="hm"><div><small>Days active, last 30</small><b>2 / 30</b><em class="dn">−78%</em></div><div><small>Time in app</small><b>8 min</b><em class="dn">−91%</em></div><div><small>Last purchase order</small><b>4 months ago</b></div><div><small>Open tickets</small><b>2</b><em>1 stalled</em></div></div>
+        <div class="hg"><small>Customer goals</small><span class="g n">Inventory accuracy</span><span class="g n">Cost of goods for accounting</span><span class="g y">Purchase orders</span></div>
+        <div class="hn"><small>Next step</small>Call the owner, send a 2-minute walkthrough of assembly orders, recheck in 1 week</div>
+       </div>
+       <ul class="sig"><li><b>Usage</b>Days active out of 30 and time in the app, with the change since last check</li><li><b>Value</b>Progress on the goals the customer bought Luminous for</li><li><b>Activity</b>How long since their last order, receipt or invoice</li><li><b>Friction</b>Open tickets from the last 60 days, chasing any that stalled</li><li><b>Sentiment</b>Chat activity and NPS</li></ul>
+      </div>
+     </div>
+     <div class="xpane" data-p="play" hidden><ol class="roll play">
+      <li><span class="d">Step 1</span><b>Spot the signal</b>Every 1–2 weeks, check usage, goal progress, last order and open tickets for each account.</li>
+      <li><span class="d">Step 2</span><b>Reach out</b>Call or email the owner within days of a drop, not at renewal time.</li>
+      <li><span class="d">Step 3</span><b>Show the fix</b>Send a short walkthrough of the feature that solves their problem.</li>
+      <li><span class="d">Step 4</span><b>Recheck</b>Look at the same signals a week later to see if usage came back.</li>
+      <li><span class="d">Step 5</span><b>Escalate</b>If it's a product issue, push the fix up the engineering queue and keep the client updated.</li>
+     </ol></div>
+     <div class="xpane" data-p="turn" hidden><div class="decs">
+      <div><b>Frustrated founder to customer champion</b>A healthy account whose founder was frustrated by invoices failing to sync. I got the fix moved up the engineering queue and invited him into our champion program. He agreed, writing that Luminous had "tremendously helped" his operations.<em>Today</em>Still a customer, and a reference</div>
+      <div><b>From 2 days a month to 23</b>A beverage maker barely logging in, with no purchase orders in months. I followed up by phone and email and sent short walkthroughs of new features. In about six weeks they went from 2 to 23 active days a month and from minutes to 11.5 hours in the app, hitting 2 of their goals.</div>
+     </div></div>
+     
     </div>
    </div>
   </article>
@@ -656,7 +712,7 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
   </div>
   <div class="season">
    <figure><div class="tile m px" data-src="img/race.webp" data-alt="Race morning at the St. George Marathon start line"></div><figcaption><b>Running</b>I finished the St. George Marathon this year and took first in my age group at the Mount Nebo Half! Next up: my very first IRONMAN 70.3.<span class="dist"><i>1.2 mi swim</i><i>56 mi bike</i><i>13.1 mi run</i></span></figcaption></figure>
-   <figure><div class="tile m"><video src="img/lifting-loop.mp4" poster="img/lifting-poster.jpg" muted loop playsinline autoplay aria-label="Squat session with a spotter"></video></div><figcaption><b>Lifting</b>One of my favorite ways to train. I'm a sucker for progressive overload: a little more each week, written down, and watching the numbers climb. Lately: squat sets of 5 at 170+ lb, and I'm not stopping there!</figcaption></figure>
+   <figure><div class="tile m px" data-src="img/lift-rack.webp" data-alt="Squat rack loaded and ready at the gym"></div><figcaption><b>Lifting</b>One of my favorite ways to train. I'm a sucker for progressive overload: a little more each week, written down, and watching the numbers climb. Lately: squat sets of 5 at 170+ lb, and I'm not stopping there!</figcaption></figure>
    <figure><div class="tile m px" data-pos="12% 50%" data-src="img/ridge.webp" data-alt="Bootpacking up Peaked Mountain at Grand Targhee, after hiking Mary&#39;s and skiing down the saddle"></div><figcaption><b>Skiing</b>Grand Targhee is the hill I grew up learning on, and the Tetons will always have my heart. But living in the Wasatch, with the mountains this close? Unbeatable.</figcaption></figure>
    <figure><div class="tile m px" data-src="img/naika.webp" data-alt="Naïka live at The Novo, Los Angeles"></div><figcaption><b>Live music</b>I will absolutely travel for a good show! This year I saw Naïka live in Los Angeles and Jessie Reyez in Oakland, two of my current favorites.</figcaption></figure>
    <figure class="rd"><div class="tile m px" data-pos="50% 70%" data-src="img/ca-book.webp" data-alt="Reading Red Rising at Newport Beach"></div><figcaption><b>Reading</b>I loved books growing up, lost the habit for a while, and found my way back this year. Mostly audiobooks on long runs, plus the occasional paperback on the beach. <a class="gr" href="https://www.goodreads.com/user/show/192567074-heidi" target="_blank" rel="noopener">See what I'm reading on Goodreads</a></figcaption></figure>
@@ -764,7 +820,7 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
 <style>
 .contact{background:var(--plum);color:#fbf3fa}
 .contact p{color:#ecdcea;font-size:19px}
-.cg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.cg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:62ch}.cg .btns{margin-top:0}
 .contact .addr{font-size:17px;margin-top:18px;overflow-wrap:anywhere}
 .foot{border-top:1px solid #6e3f80;margin-top:clamp(40px,6vw,72px);padding-top:18px;font-size:14px;color:#d8c1d6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
@@ -772,8 +828,8 @@ details.placesd{margin-top:22px}details.placesd[open]>summary{margin-bottom:18px
 <footer class="band contact" id="contact">
  <div class="wrap">
   <div class="cg">
-   <div><h2 class="fx">Let's talk.</h2><p style="margin-top:16px">I'm looking for product management, technical program management and customer success roles. In order of preference: remote, Salt Lake City, London, New York, the Bay Area or Seattle. If you're building something people rely on, I'd love to hear about it.</p></div>
-   <div><div class="btns"><a class="btn fill" href="mailto:theheidihatch@gmail.com">Email me</a><a class="btn" href="files/Heidi_Hatch_Resume.pdf" download="Heidi_Hatch_Resume.pdf">Resume</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div><div class="addr">theheidihatch@gmail.com<br>linkedin.com/in/heidi-hatch</div></div>
+   <div><h2 class="fx">Let's talk.</h2><p style="margin-top:16px">I'm looking for product management, technical program management and customer success roles. I'm based in Salt Lake City and open to relocating, including London, New York, the Bay Area and Seattle. If you're building something people rely on, I'd love to hear about it.</p></div>
+   <div><div class="btns"><a class="btn fill" href="mailto:theheidihatch@gmail.com">Email me</a><a class="btn" href="files/Heidi_Hatch_Resume.pdf" download="Heidi_Hatch_Resume.pdf">Resume</a><a class="btn" href="https://www.linkedin.com/in/heidi-hatch">LinkedIn</a></div></div>
   </div>
   <div class="foot"><span>Designed and built by Heidi Hatch, with Claude as my coding partner.</span><span>Dashboard demos use sample data only. Last updated December 2026.</span></div>
  </div>
@@ -861,7 +917,7 @@ if(RM)$$('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 
 /* race reports: jump chips + gentle scale as each card leaves */
 {
- const cards=$$('.rr');$('#jump').innerHTML=cards.filter(c=>!c.closest('.moreproj')).map(c=>`<li><a href="#${c.id}" style="--c:${c.style.getPropertyValue('--c')}"><i></i>${c.querySelector('h3').textContent.replace('Migrating to Pylon and automating the busywork','Pylon automations').replace('Getting dev and support on the same clock','The dev OLA').replace('The Command Center and Rep Boards','Command Center').replace('Replacing our support platform','New support platform').replace('Testing our AI support agent','AI agent QA')}</a></li>`).join('');
+ const cards=$$('.rr');$('#jump').innerHTML=cards.filter(c=>!c.closest('.moreproj')).map(c=>`<li><a href="#${c.id}" style="--c:${c.style.getPropertyValue('--c')}"><i></i>${c.querySelector('h3').textContent.replace('Migrating to Pylon and automating the busywork','Pylon automations').replace('Getting dev and support on the same clock','The dev OLA').replace('The Command Center and Rep Boards','Command Center').replace('Replacing our support platform','New support platform').replace('Testing our AI support agent','AI agent QA').replace('Spotting at-risk accounts early','At-risk accounts')}</a></li>`).join('');
  if(!RM){const sc=cards.filter((c,i,a)=>!c.closest('.moreproj')&&a[i+1]&&!a[i+1].closest('.moreproj'));const tick=()=>{for(const c of sc){const r=c.getBoundingClientRect();const k=Math.min(1,Math.max(0,(90-r.top)/(r.height)));c.style.transform=k>0?`scale(${1-k*.06})`:'';c.style.opacity=k>0?1-k*.5:''}};addEventListener('scroll',tick,{passive:true});tick()}
 }
 
@@ -974,7 +1030,7 @@ $('#placesd').addEventListener('toggle',e=>{if(e.target.open&&!curK)show(FAV[0])
  const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const tabs=root=>{const bs=[...root.querySelectorAll('.xtabs button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));root.querySelectorAll('.xpane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)})};
- tabs($('#spec'));tabs($('#auto'));
+ tabs($('#spec'));tabs($('#auto'));tabs($('#health'));
  const AUTO=[["Spam filtering and intake routing", "2 rules", 12791, "A new ticket is created", ["Bounce, auto-reply or mail-server rejection", "Or: no support tier and a known spam subject", "Otherwise: a real email, Slack, chat, form or Teams message"], ["Junk: tag it and close it, no one assigned", "Real tickets: set status to New and assign the L1 team"], "A spoofing attack on our support address flooded the inbox with bounce-backs and spam. Reps were clearing junk by hand before they could reach real clients."], ["Tiered SLA assignment", "9 rules", 10350, "A ticket is created, or its priority changes", ["Account support tier (1–3)", "× priority (urgent to low)", "× channel (chat, Slack/Teams, email)"], ["Apply the matching SLA policy, 1 of 36"], "One flat SLA didn't fit. First-response targets now differ by channel (under 20 minutes on Slack and Teams, under 4 hours by email) and by tier, counted in support hours only."], ["Shift handoff when a rep is out", "2 rules", 2270, "A customer replies on a ticket", ["Reply comes outside the assigned shift's hours", "Ticket belongs to an L1 team", "Assigned rep is out of office"], ["Move it to the other shift's team", "Round-robin it to a rep who's on shift"], "Replies sat with reps who were off shift until the next day. Now they reach whoever is working."], ["Customer follow-up and auto-close", "Chat", 1418, "A chat ticket moves to Waiting on Customer", ["Still waiting, no reply after 24 hours (checked before each step)"], ["Send a friendly check-in from the bot", "No reply 24 hours later: close the ticket"], "Reps had to remember to chase customers who went quiet, and resolved tickets piled up in the open queue."], ["Stalled dev ticket reminder", "1 rule", 948, "A ticket moves to At Dev Support", ["Still there after 5 days", "No one on our team has messaged the client"], ["Move it back to Waiting on You", "Slack the owner a checklist: update the client, get an ETA from dev, move it back"], "Tickets escalated to engineering went quiet, and clients went days without an update."]];
  const TH=[["Inbox & routing", [18, 5, 3, 2], ["Team inboxes plus a catch-all", "Merge tickets", "Teams, sub-teams and round robin"]], ["Integrations", [4, 3, 3, 3], ["Two-way Jira links", "Session recording on every ticket", "Microsoft Teams (next up)"]], ["SLAs & automation", [4, 5, 3, 1], ["SLA table by tier, priority and channel", "No-code triggers like Pylon's", "Auto-close bounces and auto-replies"]], ["AI", [1, 0, 1, 4], ["One-click Summarize and Draft a reply", "AI assistant anywhere in the desk (partly)", "Outage alert when tickets match (not yet)"]], ["Notifications", [2, 1, 0, 0], ["Every alert fires, every channel", "12 sounds with volume control"]], ["Reporting", [2, 1, 0, 0], ["Report filters and metric definitions"]], ["Look, admin and other", [11, 2, 2, 4], ["Customer portal permissions", "Dark mode and brand colors", "Beta rollout to a few clients (deferred)"]]],DECS=[["Launch a week early", "Going live with 26 items still open and 17 awaiting a final retest.", "Testing went well, and the last two weeks of December were too hectic to launch. Feedback keeps flowing after go-live."], ["A soft launch instead of a client beta", "We tested with a test account, then ran the new desk alongside Pylon. Only the team lead and I answer clients in the new desk, so no one gets duplicate replies. Once it runs smoothly, every rep moves over that afternoon.", "It gave us a real-world test without making a few clients guinea pigs, and it kept the launch on schedule."], ["Skip the channel-setup page for launch", "Client Slack channels are added to the desk automatically, so a page to customize them could wait.", "Launch was time sensitive: the desk needed to be running before the holidays and running smoothly before our Pylon contract ends early next year."], ["Keep every Slack message, alert only on real ones", "Every client message becomes a ticket, but reps only get pinged when it needs action.", "Nothing from a client gets lost, and reps aren't interrupted by thank-yous, emojis, one-word replies, accidental messages or clients' teammates talking to each other in the channel."]],G=[["Build starts · Nov 1", 305, 305, "m", ""], ["Staging tests", 310, 337, "", ""], ["Requirements", 321, 336, "", ""], ["Feedback rounds", 321, 336, "", ""], ["Whole-team testing", 328, 336, "", ""], ["Pre-launch QA · Dec 3", 337, 337, "m", ""], ["Go-live · Dec 4", 338, 338, "m", ""], ["Original plan · ~Dec 10–11", 344, 345, "ghost", ""]];
  {const d0=304,d1=349,pc=d=>((d-d0)/(d1-d0)*100).toFixed(2)+'%';
