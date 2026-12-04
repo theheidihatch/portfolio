@@ -187,6 +187,13 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 }
 #qch .r{grid-template-columns:8.5em minmax(0,1fr) 2.5em}#qch .b{display:block;height:22px}
 @media(max-width:700px){.lanes .lh{display:none}.lanes .lr{grid-template-columns:minmax(0,1fr)}.lanes .lr p::before{display:block;font-size:11px;font-weight:800;margin-bottom:4px;opacity:.75}.lanes .lb4::before{content:'BEFORE'}.lanes .la::before{content:'AFTER'}.lanes .lr b{padding:8px 0 0}}
+.xtabs button{position:relative;overflow:hidden;animation:xglow 2.8s ease-in-out infinite;transition:transform .2s,box-shadow .3s,opacity .2s}
+.xtabs button:nth-child(2){animation-delay:.7s}.xtabs button:nth-child(3){animation-delay:1.4s}.xtabs button:nth-child(4){animation-delay:2.1s}
+.xtabs button:hover{opacity:1;transform:translateY(-1px);box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 28%,transparent),0 10px 26px color-mix(in srgb,var(--a) 55%,transparent)}
+.xtabs button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;opacity:0}
+.xtabs button:hover::after{opacity:1;animation:sheen .9s ease}
+@keyframes xglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 0%,transparent),0 4px 12px color-mix(in srgb,var(--a) 18%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 22%,transparent),0 8px 24px color-mix(in srgb,var(--a) 45%,transparent)}}
+@media(prefers-reduced-motion:reduce){.xtabs button{animation:none}}
 </style>
 </head>
 <body>
@@ -330,7 +337,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
 .mini nav b{color:#1d1422}
 .mini .main{padding:14px;display:grid;gap:10px;align-content:start}
 .mini .k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mini .k4 div{background:#f3eef8;border-radius:8px;padding:8px}
+.mini .k4 div{background:#f3eef8;border-radius:8px;padding:8px 10px;min-width:0;font-size:13px;line-height:1.25}
 .mini .k4 b{display:block;font-size:20px;font-family:"Big Shoulders Display",sans-serif}
 .mini .q div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #eee}
 .mini .q em{font-style:normal;color:#a3307a;font-weight:700;white-space:nowrap}
@@ -389,7 +396,7 @@ details.moreproj{margin-top:0}details.moreproj[open]>summary{margin-bottom:22px}
      <div><b>The result</b><p>Clockify and Invoicely replaced, the Friday leadership update generated automatically, and every rep sees their own numbers and next steps in one place.</p></div>
     </div>
     <div class="ex tile">
-     <div class="mini" role="button" tabindex="0" data-v="cc" style="cursor:pointer" aria-label="Preview of the Command Center with sample data"><div class="top"><span>Command Center · Today</span><span class="tag">Sample data</span></div><div class="body"><nav><b>Start here</b><span>Queue</span><span>Escalations</span><span>OLA trial</span><span>Team</span><span>Reports</span></nav><div class="main"><div class="k4"><div><b>5</b>top tasks</div><div><b>3</b>SLA at risk</div><div><b>2</b>ready for OK</div><div><b>1</b>escalation</div></div><div class="q"><div><span>Client 4 · sync error on POs</span><em>SLA 2h</em></div><div><span>Client 11 · missing SKUs</span><em>SLA 5h</em></div><div><span>Client 2 · invoice question</span><em>SLA 1d</em></div></div></div></div></div>
+     <div class="mini" role="button" tabindex="0" data-v="cc" style="cursor:pointer" aria-label="Preview of the Command Center with sample data"><div class="top"><span>Command Center · Today</span><span class="tag">Sample data</span></div><div class="body"><nav><b>Start here</b><span>Queue</span><span>Escalations</span><span>OLA trial</span><span>Team</span><span>Reports</span></nav><div class="main"><div class="k4"><div><b>5</b>top tasks</div><div><b>3</b>at risk</div><div><b>2</b>to approve</div><div><b>1</b>escalated</div></div><div class="q"><div><span>Client 4 · sync error on POs</span><em>SLA 2h</em></div><div><span>Client 11 · missing SKUs</span><em>SLA 5h</em></div><div><span>Client 2 · invoice question</span><em>SLA 1d</em></div></div></div></div></div>
      <div class="views"><button type="button" class="vbtn" data-v="cc">Try the manager view</button><button type="button" class="vbtn" data-v="rb">Try the rep view</button></div>
      <small>Fully clickable demos. Every name and number is sample data.</small>
     </div>
