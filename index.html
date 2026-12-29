@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heidi Hatch — Portfolio</title>
 <meta name="description" content="I lead support at Luminous. Try the support desk, Command Center and rep boards, and see how I work with engineering to turn feedback into product changes.">
+<link rel="canonical" href="https://theheidihatch.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heidi Hatch">
 <meta property="og:url" content="https://theheidihatch.com/">
@@ -1423,25 +1424,36 @@ choices.forEach((b,i)=>b.onclick=()=>{
  $('.verdict').innerHTML=i?'<b>Keep it quiet</b> · Save the message':'<b>Alert the rep</b> · Save the message'
 })
 const deskModal=$('#deskDemo'),mount=$('#deskMount')
-all('[data-trydesk]').forEach(button=>{
- button.setAttribute('aria-haspopup','dialog')
- button.onclick=()=>{
+let beforeDesk=''
+function openDesk(id='trydesk'){
+ if(deskModal.open)return
+ beforeDesk=document.title
+ document.title='Support desk demo — Heidi Hatch'
+ displayPath(id)
  const frame=document.createElement('iframe')
  frame.title='Interactive support desk with fictional tickets'
  frame.setAttribute('sandbox','allow-scripts')
  deskGuide.hidden=true
- frame.src='support-desk-demo.html?v=conversation'
+ frame.src='support-desk-demo.html?v=tour-top'+(id==='handoff'?'#handoff':'')
  mount.replaceChildren(frame)
  deskModal.showModal();document.body.style.overflow='hidden'
- }
+}
+all('[data-trydesk]').forEach(button=>{
+ button.setAttribute('aria-haspopup','dialog')
+ button.onclick=()=>openDesk()
 })
-deskModal.onclose=()=>{mount.replaceChildren();document.body.style.overflow=''}
+deskModal.onclose=()=>{
+ mount.replaceChildren();document.body.style.overflow=''
+ if(document.title==='Support desk demo — Heidi Hatch')document.title=beforeDesk
+ if(['trydesk','handoff'].includes(shareId())){displayPath(prev||'home');lastLocation=location.href}
+}
 $('#closeDesk').onclick=()=>deskModal.close()
 const deskGuide=$('#deskGuide')
 deskGuide.onclick=()=>mount.firstElementChild?.contentWindow.postMessage('toggle-desk-guide','*')
 deskModal.addEventListener('close',()=>{deskGuide.hidden=true})
 window.addEventListener('message',e=>{
  if(!deskModal.open||e.source!==mount.firstElementChild?.contentWindow)return
+ if(e.data==='desk-share-handoff'||e.data==='desk-share-main')displayPath(e.data==='desk-share-handoff'?'handoff':'trydesk')
  if(e.data==='desk-guide-open'||e.data==='desk-guide-closed')deskGuide.hidden=e.data==='desk-guide-open'
 })
 window.addEventListener('message',e=>{if(deskModal.open&&e.source===mount.firstElementChild?.contentWindow&&e.data==='desk-close')deskModal.close()})
@@ -1494,8 +1506,7 @@ function openBoard(id){
  if(demo.open&&activeBoard?.dataset.view===id)return
  if(!demo.open)pageTitleBeforeDemo=document.title
  document.title=(id==='manager'?'Command Center':'Rep Board')+' demo — Heidi Hatch'
- if(id==='manager')displayPath(id)
- else if(shareId()==='manager')displayPath(prev||'home')
+ displayPath(id)
  endGuide()
  let f=frames.querySelector('[data-view="'+id+'"]')
  if(!f){
@@ -1511,7 +1522,7 @@ function openBoard(id){
  all('[data-demo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.demo===id))
  if(!demo.open){demo.showModal();document.body.style.overflow='hidden'}
 }
-demo.onclose=()=>{if(document.title.endsWith(' demo — Heidi Hatch'))document.title=pageTitleBeforeDemo;endGuide();document.body.style.overflow='';if(shareId()==='manager'||['#manager','#rep'].includes(location.hash)){displayPath(prev||'home');lastLocation=location.href}}
+demo.onclose=()=>{if(document.title.endsWith(' demo — Heidi Hatch'))document.title=pageTitleBeforeDemo;endGuide();document.body.style.overflow='';if(['manager','rep'].includes(shareId())||['#manager','#rep'].includes(location.hash)){displayPath(prev||'home');lastLocation=location.href}}
 $('#openOlaDemo')?.addEventListener('click',()=>{openBoard('manager');guideMenu();lesson=guides.manager[1];showGuide(0)})
 $('#closeDemo').onclick=()=>demo.close()
 all('[data-demo]').forEach(b=>b.onclick=()=>openBoard(b.dataset.demo))
@@ -1957,7 +1968,25 @@ $('#mirrorReset').onclick=()=>{resetMirror();$('#mirrorAdvance').focus()}
 const chapterNames={training:'Training',travel:'Travel photos',earlier:'Piano, rugby and river guiding'}
 const roleNames={pm:'Product management',tpm:'Technical program management',csm:'Customer success'}
 // Keep legacy hash links working. Each shareable URL has static social metadata.
-const sharePages={pm:'product.html',tpm:'program.html',csm:'customer-success.html',resume:'resume.html',manager:'command-center-demo.html'}
+const sharePages={pm:'product.html',tpm:'program.html',csm:'customer-success.html',resume:'resume.html',manager:'command-center-demo.html',
+ ...{
+ "work": "work.html",
+ "desk": "support-desk.html",
+ "ola": "bug-report-handoff.html",
+ "accounts": "account-health.html",
+ "automation": "shift-automation.html",
+ "agent": "ai-support-agent.html",
+ "writer": "bug-reports.html",
+ "about": "about.html",
+ "contact": "contact.html",
+ "training": "training.html",
+ "travel": "travel.html",
+ "earlier": "earlier-chapters.html",
+ "rep": "rep-board-demo.html",
+ "trydesk": "try-support-desk.html",
+ "handoff": "shift-handoff.html",
+ "selected": "selected-work.html"
+}}
 const shareId=()=>Object.keys(sharePages).find(id=>location.pathname.endsWith('/'+sharePages[id]))
 function displayPath(id){
  const target=sharePages[id]||'./'
@@ -1969,7 +1998,7 @@ function displayPath(id){
 function shareAnchor(link,id){
  link.dataset.destination=id
  link.href=sharePages[id]
- if(id==='manager')return
+ if(id==='manager'||id==='rep')return
  link.onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return
   event.preventDefault()
@@ -1992,12 +2021,13 @@ function route(){
  previewStudy(id==='motion'||!!studyLink)
  if(!piano.paused)piano.pause()
  if(['manager','rep'].includes(id)){openBoard(id);return}
+ if(['trydesk','handoff'].includes(id)){openDesk(id);return}
  if(demo.open)demo.close();if(deskModal.open)deskModal.close()
  const chapter=Object.hasOwn(chapterNames,id)
  $('#bioOverview').hidden=chapter
  $('.chapters').classList.toggle('open',chapter)
  all('.chapter-view').forEach(s=>{s.hidden=id!==s.id})
- all('.chapter-bar a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+ all('.chapter-bar a').forEach(a=>(a.dataset.destination||a.hash.slice(1))===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  if(id!=='travel')gridToggle(false)
  let page=document.getElementById('page-'+(chapter?'about':id))||$('#page-home')
  all('main>section').forEach(s=>s.hidden=s!==page)
@@ -2006,7 +2036,7 @@ function route(){
  if(back){
  const from=Object.hasOwn(roleNames,prev)?prev:history.state?.via
  const role=Object.hasOwn(roleNames,from)?from:'work'
- if(role==='work'){back.onclick=null;delete back.dataset.destination;back.href='#work'}else shareAnchor(back,role)
+ shareAnchor(back,role)
  back.textContent=role==='work'?'All projects':'← '+roleNames[role]
  if(role!=='work')history.replaceState({via:role},'')
  }
@@ -2032,7 +2062,7 @@ followLocation()
 function firstLook(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return
  const page=$('main>section:not([hidden])')
- if(!page||location.hash==='#selected'||page.id==='page-resume')return
+ if(!page||shareId()==='selected'||location.hash==='#selected'||page.id==='page-resume')return
  const home=page.id==='page-home',preview=!studies.hidden
  const elements=home?all('.intro-copy>*'):Array.from(page.querySelectorAll('.role-lineup,h1,.deck,.connect .kicker,.contact-intro,.contact-email,.contact-links,.contact-city')).slice(0,6)
  const opts={easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'}
