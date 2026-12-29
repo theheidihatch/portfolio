@@ -363,6 +363,42 @@ body:has(#tourWelcome[open]) .replay-guide{visibility:hidden}
  .column-pos span{display:none}
 }
 @container (max-width:325px){.column-pos{display:none}.column-nav select{margin-inline:auto;max-width:none;flex:1}}
+
+#tourWelcome .scenario{position:relative;text-align:left;padding:10px 15px}
+#tourWelcome .scenario b,#tourWelcome .scenario span{display:block}
+#tourWelcome .scenario span{margin-top:3px;font:400 14px/1.35 Arial,sans-serif}
+#tourWelcome .scenario em{display:block;font-size:12px;margin-top:4px}
+#tourWelcome{overflow:auto}
+@media(max-width:450px),(max-height:700px){
+ #tourWelcome .intro-band{padding:12px 18px;gap:12px}
+ #tourWelcome .intro-band svg{width:38px}
+ #tourWelcome .intro-body{padding:16px}
+ #tourWelcome p{font-size:15px;margin-bottom:10px}
+ #tourWelcome .scenario{padding:9px 11px}
+ #tourWelcome h2{font-size:23px}
+ #guideBox .buttons{flex-wrap:wrap}
+}
+#shiftChoice{padding:0;border:0;color:#39152f;background:#fffdfb;width:min(434px,94%);max-height:94dvh;overflow:auto;overscroll-behavior:contain;font:16px/1.42 "DM Sans",Arial,sans-serif}
+#shiftChoice::backdrop{background:#20162985;backdrop-filter:blur(1.5px)}
+.shift-top{padding:6px 10px 6px 23px;display:flex;align-items:center;justify-content:space-between;background:#421532;color:#fff;font-size:15px;font-weight:bold}
+.shift-top button{width:40px;height:40px;font-size:25px;color:white;background:none}
+.shift-body{padding:21px 24px 24px}
+#shiftChoice h2{font-size:26px;letter-spacing:-.035em;margin:0;line-height:1.1;color:inherit}
+#shiftChoice h3{font-size:17px;letter-spacing:-.02em;margin:0;color:inherit}
+#shiftChoice p{margin:5px 0 0;font-size:15px}
+.shift-option{border-top:1px solid #dfd2da;padding-top:15px;margin-top:15px}
+.shift-option button{font-size:15px;font-weight:700;color:white;background:#491a3b;border-radius:6px;width:100%;min-height:44px;margin-top:11px;padding:8px}
+.shift-option:last-child button{color:#481436;background:#f8e3ec}
+.shift-option button:hover{background:#942052;color:white}
+#shiftChoice button:focus-visible{outline:3px solid #d96693;outline-offset:2px}
+@media(max-width:425px),(max-height:610px){.shift-body{padding:15px 17px}.shift-option{padding-top:11px;margin-top:11px}#shiftChoice p{font-size:14px}#shiftChoice h3{font-size:16px}}
+.shift-result{margin:10px 14px 0;padding:10px 12px;background:light-dark(#f9e9ef,#462339);border-left:3px solid light-dark(#90204f,#ffadcf);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.shift-result b{display:block;margin-bottom:3px}
+.det .dl .shift-assigned{border-color:light-dark(#90204f,#ffadcf);font-weight:700}
+.det .dl>div:has(.shift-move)>:first-child{align-self:start;line-height:32px}
+.det .dl .shift-move{min-height:36px;white-space:normal}
+#guideBox:has([data-a="shiftAgain"]) .buttons{flex-wrap:wrap;max-width:385px}
+@media(max-width:760px){#guideBox:has([data-a="shiftAgain"]) .buttons{max-width:none}}
 </style>
 </head>
 <body>
@@ -374,11 +410,28 @@ body:has(#tourWelcome[open]) .replay-guide{visibility:hidden}
 Support desk · Guided demo</div>
 <div class="intro-body">
 <h2 id="tourHeadline">Can you help Hugo get his orders out?</h2>
-<p>His shipping labels are coming out blank. Open his ticket, send a reply and see what he says back.</p>
+<p>His shipping labels are coming out blank. Open his ticket, ask a question in your own words and follow up on his answer.</p>
 <button autofocus class="primary" data-a="replyGuide">Start the 4-step tour →</button>
-<button data-a="noteGuide">Try a shift handoff instead</button>
+<button data-a="guideMenu">Choose another scenario</button>
 <button class="skip-guide" data-a="guideExit">Explore on my own</button>
 <small>All tickets are fictional. Nothing is sent outside this demo.</small></div>
+</dialog>
+<dialog id="shiftChoice" aria-labelledby="shiftHeading" aria-describedby="shiftContext">
+ <div class="shift-top"><span>Internal note saved</span><button type="button" data-a="shiftDismiss" aria-label="Close handoff options">×</button></div>
+ <div class="shift-body">
+  <h2 id="shiftHeading">Who picks this up?</h2>
+  <p id="shiftContext">You’re signing off, and Ravi is still waiting. Only your team can see the note you left.</p>
+  <div class="shift-option">
+   <h3>If there’s no new reply</h3>
+   <p>Change <b>Team</b> to <b>Night Shift</b> in Ticket details. The desk picks a rep for you.</p>
+   <button data-a="shiftDetails" autofocus>Open Ticket details</button>
+  </div>
+  <div class="shift-option">
+   <h3>If Ravi replies after you sign off</h3>
+   <p>The desk automatically reassigns the ticket to a rep on duty.</p>
+   <button data-a="shiftReply">Simulate Ravi’s reply</button>
+  </div>
+ </div>
 </dialog>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -813,8 +866,8 @@ function view(t){const c=D.contacts[t.ct],note=U.tab==='note',nn=t.msgs.filter(x
  <textarea class="f" id="reply" data-i="draft" rows="3" aria-label="${note?'Internal note':'Reply'}" placeholder="${note?'Add a note for your team':'Reply to '+E(c.name.split(' ')[0])+' (Ctrl+Enter to send, / for macros)'}">${E(U.drafts[t.id+U.tab]||'')}</textarea>${U.att.length?`<div class="row">${U.att.map((f,k)=>`<span class="c">📎 ${E(f)}<button type="button" class="x" data-a="unatt" data-v="${k}" aria-label="Remove ${E(f)}">×</button></span>`).join('')}</div>`:''}
  <div class="row">${m('mac',mb('mac','Macros','bolt'),D.mgr.map(g=>{const M=D.macros.map((x,k)=>[x,k]).filter(([x])=>x.g===g&&x.g!=='Archived');return M.length?`<h5>${E(g)}</h5>`+M.map(([x,k])=>it('mac',k,E(x.n),x.x)).join(''):''}).join(''),'up')}${m('kb',mb('kb','Article','book'),'<h5>Insert a help article</h5>'+KB.map((x,k)=>it('kb',k,E(x[0]),x[1])).join(''),'up')}${m('emo',mb('emo','☺<span class="vh">Emoji</span>','','sq'),`<div class="emo">${EMO.map(x=>it('emo',x,x)).join('')}</div>`,'up')}${m('fmt',mb('fmt','Aa<span class="vh"> Formatting</span>','','sq'),it('fmt','**','<b>Bold</b>')+it('fmt','_','<i>Italic</i>')+it('fmt','- ','Bulleted line'),'up')}<label class="btn" tabindex="0">Attach<input type="file" multiple hidden data-c="att"></label>${m('skl',mb('skl','Skills','spark'),'<h5>Run an AI skill</h5>'+D.skills.map((s,k)=>it('skl',k,E(s.n),s.d)).join(''),'up')}<button type="button" class="btn hide-s" data-a="asmac">Save as macro</button></div>
  <div class="row">${note?'':`<label class="row sm mute">Status after <select class="f" style="width:auto" id="after" data-c="after">${opts([['auto','Waiting on Customer'],['you','Waiting on You'],['dev','At dev support'],['hold','On hold'],['closed','Closed']],U.after)}</select></label>${t.ch==='slack'?cb('~also','Also send to channel'):t.ch==='email'?cb('~sig','Add my signature'):''}`}<span class="grow"></span><button class="btn pri" type="button" data-a="sendMessage">${note?'Add note':'Send reply'}</button></div></form></div>${U.det?details(t):''}</article>`}
-function details(t){const c=D.companies[t.co],p=D.contacts[t.ct],s=(k,o)=>`<select class="f" id="d-${k}" data-c="d" data-k="${k}">${opts(o,t[k])}</select>`,first=t.msgs.find(m=>!m.note&&!m.ev&&m.by!=='c'),r=(l,x)=>`<div><label>${E(l)}</label>${x}</div>`,kv=(l,x)=>`<div><span>${l}</span><span>${x||'–'}</span></div>`,tm=team(t.team),alt=tm?.p&&D.teams.find(x=>x.p===tm.p&&x.id!==tm.id&&!x.arch);
- const FX={status:()=>s('status',Object.entries(ST).map(([k,v])=>[k,v[0]])),team:()=>`<div>${s('team',tops())}${tm?.from?`<div class="row" style="margin-top:6px">${chip(onNow(tm)?'On now':'Off now',onNow(tm)?'grn':'')}${alt?bt('mvteam',alt.id,'Move to '+E(alt.n)):''}</div>`:''}</div>`,as:()=>s('as',[['','Unassigned'],...people().map(([k,n])=>[k,n+(k===ME?' (me)':'')+(D.pres[k]==='active'?'':' · '+PRES[D.pres[k]][0].toLowerCase())])]),pri:()=>s('pri',Object.entries(PR).map(([k,v])=>[k,v[0]])),type:()=>s('type',TYPES.map(x=>[x,x])),area:()=>s('area',areaO()),tier:()=>`<span>${E(c.tierO||c.tier)}</span>`,chan:()=>`<span>${CHAN[t.ch][0]}</span>`,made:()=>`<span>${stamp(t.created)}</span>`,
+function details(t){const c=D.companies[t.co],p=D.contacts[t.ct],s=(k,o)=>`<select class="f" id="d-${k}" aria-label="${E(D.fields.find(f=>f.id===k)?.l||k)}" data-c="d"  data-k="${k}">${opts(o,t[k])}</select>`,first=t.msgs.find(m=>!m.note&&!m.ev&&m.by!=='c'),r=(l,x)=>`<div><label>${E(l)}</label>${x}</div>`,kv=(l,x)=>`<div><span>${l}</span><span>${x||'–'}</span></div>`,tm=team(t.team),alt=tm?.p&&D.teams.find(x=>x.p===tm.p&&x.id!==tm.id&&!x.arch);
+ const FX={status:()=>s('status',Object.entries(ST).map(([k,v])=>[k,v[0]])),team:()=>`<div>${s('team',tops())}${isHandoff(t)&&(tm?.id==='day'||pendingShift(t)&&tm?.id==='night')?`<div style="margin-top:6px">${bt('mvteam','night','Move to Night Shift','shift-move')}</div>`:isHandoff(t)&&tm?.id==='night'?'':tm?.from?`<div class="row" style="margin-top:6px">${chip(onNow(tm)?'On now':'Off now',onNow(tm)?'grn':'')}${alt?bt('mvteam',alt.id,'Move to '+E(alt.n)):''}</div>`:''}</div>`,as:()=>s('as',[['','Unassigned'],...people().map(([k,n])=>[k,n+(k===ME?' (me)':'')+(shiftRep(t,k)==='active'?'':' · '+PRES[shiftRep(t,k)][0].toLowerCase())])]),pri:()=>s('pri',Object.entries(PR).map(([k,v])=>[k,v[0]])),type:()=>s('type',TYPES.map(x=>[x,x])),area:()=>s('area',areaO()),tier:()=>`<span>${E(c.tierO||c.tier)}</span>`,chan:()=>`<span>${CHAN[t.ch][0]}</span>`,made:()=>`<span>${stamp(t.created)}</span>`,
   tags:()=>`<div class="row">${t.tags.map(x=>`<span class="c" style="--b:color-mix(in srgb,${tagc(x)} 15%,var(--card));--k:color-mix(in srgb,${tagc(x)} 62%,var(--ink))">${E(x)}<button class="x" data-a="untag" data-v="${E(x)}" aria-label="Remove tag ${E(x)}">×</button></span>`).join('')}<select class="f" id="addtag" data-c="tag" aria-label="Add a tag">${opts([['','Add tag…'],...D.tags.filter(x=>!t.tags.includes(x.n)).map(x=>[x.n,x.n])],'')}</select></div>`};
  const cf=f=>{const v=t.cf[f.id]??'',a=`id="cf-${f.id}" data-k="${f.id}" aria-label="${E(f.l)}"`;return f.k==='list'?`<select class="f" data-c="cf" ${a}>${opts([['','Choose…'],...f.o.split('\n').filter(Boolean).map(x=>[x,x])],v)}</select>`:f.k==='yes'?`<input type="checkbox" class="ckb" data-c="cf" ${a}${v?' checked':''}>`:f.k==='date'?`<input class="f" type="date" data-c="cf" ${a} value="${E(v)}">`:`<input class="f" data-i="cf" ${a} value="${E(v)}" placeholder="${f.k==='link'?'https://':'None'}">`};
  const rel=D.tickets.filter(x=>x.co===t.co&&x.id!==t.id),X={
@@ -824,7 +877,7 @@ function details(t){const c=D.companies[t.co],p=D.contacts[t.ct],s=(k,o)=>`<sele
   comp:()=>`<div class="bl row"><b>${E(c.name)}</b>${c.risk?chip('At risk','red'):''}</div>`+kv('Support tier',E(c.tierO||c.tier))+kv('Lifecycle',c.life)+kv('Manager',E(c.am))+kv('Domain',c.slug+'.example')+kv('Open tickets',openN(c.id))+`<div class="bl row">${bt('co',c.id,'Company page')}${bt('chco','','Change company')}</div>`,
   rel:()=>rel.slice(0,8).map(x=>`<div class="bl row nw"><i class="dot" style="background:${D.stc[x.status]}" title="${ST[x.status][0]}"></i><button class="lk el grow" data-a="open" data-v="${x.id}">#${x.id} ${E(x.title)}</button>${x.status==='closed'?'':lk('minto',x.id,'Merge into')}</div>`).join('')||'<div class="bl mute">No other tickets from this company.</div>',
   time:()=>[['Created',t.created],...t.msgs.filter(m=>m.ev).map(m=>[m.text,m.at])].reverse().slice(0,9).map(([x,a])=>`<div class="bl"><span>${E(x)}</span><br><span class="mute">${stamp(a)}</span></div>`).join('')};
- return `<aside class="det" data-s="det"><h3>${i('gear')}Details<span class="grow"></span><button class="btn mb" data-a="det">Back to conversation</button></h3><div class="dl">${D.fields.filter(f=>f.on).map(f=>r(f.l,FX[f.id]?FX[f.id]():cf(f))).join('')}</div>${D.secs.filter(x=>x.on).map(x=>`<h3><button data-a="fold" data-v="s${x.id}" aria-expanded="${!U.shut['s'+x.id]}">${U.shut['s'+x.id]?'▸':'▾'} ${E(x.l)}</button></h3>${U.shut['s'+x.id]?'':`<div class="dl">${X[x.id]()}</div>`}`).join('')}</aside>`}
+ return `<aside class="det" data-s="det"><h3>${i('gear')}Details<span class="grow"></span><button class="btn mb" data-a="det">Back to conversation</button></h3>${shiftSummary(t)}<div class="dl">${D.fields.filter(f=>f.on).map(f=>r(f.l,FX[f.id]?FX[f.id]():cf(f))).join('')}</div>${D.secs.filter(x=>x.on).map(x=>`<h3><button data-a="fold" data-v="s${x.id}" aria-expanded="${!U.shut['s'+x.id]}">${U.shut['s'+x.id]?'▸':'▾'} ${E(x.l)}</button></h3>${U.shut['s'+x.id]?'':`<div class="dl">${X[x.id]()}</div>`}`).join('')}</aside>`}
 
 /* Reporting periods are two weeks long and start on a Monday. */
 const mon0=new Date(2026,11,21),DAY=864e5,at0=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
@@ -889,14 +942,94 @@ function classic(){const n=U.range,{ds,vol}=series(n),sum=vol.reduce((a,b)=>a+b,
 /* The guide only changes the view. Replies and notes use the existing demo composer. */
 let tour=null,step=0
 const tourWelcome=$('#tourWelcome')
-const sampleMessages=[
- 'Hi Hugo! Thanks for checking both printers. Did anything change in your label template before this started?',
- 'The customer is seeing zero cost on every line. Please compare one item’s supplier cost with the purchase order before escalating.'
+const scenarios=[
+ {id:1042,name:'Hugo',title:'Get shipping labels printing again',task:'Troubleshoot a blank label over Slack.',mode:'reply',
+  heading:'Ask about the template',prompt:'Try asking Hugo what changed, or start with a question of your own.',
+  draft:'Hi Hugo! Did anything change in your label settings? If so, could you try printing one label with the previous template?'},
+ {id:1070,name:'Nora',title:'Escalate a recurring bug',task:'Link duplicate stock alerts to an engineering issue.',mode:'dev'},
+ {id:1105,discovery:true,name:'Ivy',title:'Clarify a feature request',task:'Find out which orders need a gift message.',mode:'reply',
+  heading:'Ask about the packing process',prompt:'Ivy writes gift notes by hand. Ask which orders need one before promising a change.',
+  draft:'Hi Ivy! When your team packs an order, how do they know it needs a gift note? What should print on the other slips?'
+ },
+ {id:1168,name:'Ravi',title:'Hand off a ticket at shift change',task:'Leave a private note and see who gets the next reply.',mode:'note',
+  heading:'Leave a note for Night Shift',prompt:'You’re signing off before you can reply to Ravi. Tell the next rep what to check and who needs an update.',
+  draft:'Hey! I’m signing off and didn’t get a chance to reply to Ravi. Every item on his purchase order shows $0. Can you check one item against the supplier’s price and get back to him? If the prices don’t match, grab the item number and both prices.'}
 ]
+const finished=new Set()
+const currentScenario=()=>scenarios[tour]
+// Ravi's guided example uses a simulated shift boundary, independent of the visitor's clock.
+const shiftChoice=$('#shiftChoice')
+const isHandoff=t=>!!t?.handoff&&currentScenario()?.id===t.id
+const pendingShift=t=>isHandoff(t)&&['pending','manual'].includes(t.handoff.stage)
+const shiftRep=(t,id)=>t.handoff?.nightRep===id?'active':D.pres[id]
+function explainShift(){
+ cue.hidden=true
+ shiftChoice.showModal()
+ shiftChoice.scrollTop=0
+}
+shiftChoice.addEventListener('close',queueCue)
+function shiftSummary(t){
+ if(!isHandoff(t)||t.handoff.stage!=='assigned')return ''
+ const h=t.handoff
+ return '<div class="shift-result" role="status"><b>'+E(rep(h.from).name)+' → '+E(rep(h.to).name)+'</b>'+
+ (h.auto?'Ravi replied after sign-off. “'+E(h.message)+'”':'You changed the team. The desk assigned '+E(rep(h.to).name)+' automatically.')+'</div>'
+}
+function setTicketTeam(t,v,auto=false){
+ t.team=v
+ ev(t,'Moved to '+team(v).n)
+ fire('teamc',t)
+ if(!isHandoff(t)||t.handoff.stage==='writing')return
+ const h=t.handoff
+ if(v!=='night'){h.stage='pending';return}
+ const night=team('night')
+ // Only this sample ticket simulates the next rep clocking in.
+ const next=night.mem.find(id=>D.users.some(u=>u.id===id&&u.on)&&shiftRep(t,id)==='active')
+ if(!next){
+  t.as='';h.stage='pending'
+  toast('No one is available on Night Shift. Reset the sample data to try again.')
+  return
+ }
+ t.as=next
+ Object.assign(h,{stage:'assigned',to:next,auto})
+ const event='Automatically assigned to '+rep(next).name+' on Night Shift'
+ ev(t,event);log('#'+t.id+' · '+event)
+}
+function showShift(auto){
+ const t=ticket(U.open)
+ if(!pendingShift(t))return
+ shiftChoice.close()
+ U.det=true;U.actions=false;U.menu=''
+ if(auto){
+  const message='I just checked the supplier record. The cost is right there, but the purchase order still shows $0.'
+  t.handoff.message=message
+  t.msgs.push({by:'c',at:Date.now(),text:message})
+  fire('cust',t)
+  setTicketTeam(t,'night',true)
+ }
+ draw(true)
+}
+function shiftAgain(){
+ const t=ticket(U.open)
+ if(!isHandoff(t)||!t.handoff.saved)return
+ // Replay from the same private note without changing any other ticket.
+ const saved=t.handoff.saved
+ Object.assign(t,structuredClone(saved))
+ t.handoff.saved=saved
+ U.det=false
+ draw(true);explainShift()
+}
 function guideMenu(){
+ const last=tour
  tour=-1
  cue.hidden=true
+ const choices=scenarios.map((s,i)=>({s,i})).filter(({i})=>i!==last)
+ choices.sort((a,b)=>Number(finished.has(a.i))-Number(finished.has(b.i)))
+ const row=({s,i})=>'<button class="scenario" data-a="scenario" data-v="'+i+'"><b>'+s.title+'</b><span>'+s.task+'</span>'+(finished.has(i)?'<em>Replay</em>':'')+'</button>'
+ tourWelcome.querySelector('.intro-body').innerHTML='<h2 id="tourHeadline">Choose a scenario</h2><p>Four steps each. All tickets are fictional.</p>'+choices.map(row).join('')+
+  '<button class="skip-guide" data-a="guideExit">Explore on my own</button>'
  if(!tourWelcome.open)tourWelcome.showModal()
+ tourWelcome.scrollTop=0
+ tourWelcome.querySelector('.scenario').focus({preventScroll:true})
  if(window!==parent)parent.postMessage('desk-guide-open','*')
 }
 function exitGuide(){
@@ -905,50 +1038,93 @@ function exitGuide(){
  draw()
 }
 tourWelcome.addEventListener('cancel',e=>{e.preventDefault();exitGuide()})
-function openExample(index){
+function openExample(index,resume=false){
+ const s=scenarios[index]
+ if(!s)return
  if(tourWelcome.open)tourWelcome.close()
  tour=index;step=0
- const target=ticket(index===0?1042:1168)
- if(!target){exitGuide();toast('Reset the sample data to try this ticket again.');return}
- if(!shown().includes(target)){
-  U.box='everything'
-  U.f={};U.q='';U.filt=0
+ if(!resume){
+  // Restart only this fictional case. Other completed work stays on the board.
+  const pos=D.tickets.findIndex(t=>t.id===s.id)
+  const clean=seed().tickets.find(t=>t.id===s.id)
+  if(pos<0)D.tickets.push(clean)
+  else D.tickets[pos]=clean
+  if(s.mode==='note')clean.handoff={stage:'writing',from:clean.as,nightRep:'owen'}
+  if(s.discovery){
+   clean.discovery=true
+   clean.msgs=clean.msgs.filter(m=>m.by==='c')
+   clean.status='you';clean.un=true;clean.due=Date.now()+slaMs(clean,1)
+  }
+  delete U.drafts[s.id+'reply'];delete U.drafts[s.id+'note']
+  U.att=[]
  }
- U.page='inbox';U.side=0;U.menu='';U.open=0;U.sel=[];U.layout=U.from='board';U.after='auto';U.tab='reply';U.hn=false
+ Object.assign(U,{box:'everything',q:'',f:{},filt:0,page:'inbox',side:0,menu:'',open:0,sel:[],layout:'board',from:'board',after:'auto',tab:'reply',hn:false,actions:false,extras:false,det:false})
  draw()
 }
 function guidance(){
- if(tour===null||tour===-1)return ''
+ const s=currentScenario()
+ if(!s)return ''
  const btn=(act,label,cls='')=>'<button type="button" class="'+cls+'" data-a="'+act+'">'+label+'</button>'
- const reply=tour===0, t=ticket(reply?1042:1168)
+ const reply=s.mode==='reply', t=ticket(s.id)
  if(!t){tour=null;return ''}
  let msg='',heading='',actions='',num=1
  const open=U.open===t.id&&U.page==='inbox'
- if(step===3&&open){
-  num=4
-  heading=reply?t.answering?'Reply sent · Hugo is typing…':'Hugo replied in the same thread':'Internal note added'
-  msg=reply?t.answering?'Your message is in the conversation below. Watch for the customer’s reply.':'The card is back in Waiting on You. Hugo’s answer is in the thread for the next rep.':'Only the team sees this note. The next rep knows what to check before escalating.'
-  if(reply&&!t.answering&&t.msgs.filter(m=>m.by==='c').at(-1)?.text!==t.lastSimulation){heading='Reply sent';msg='Your reply is in the conversation below.'}
-  if(!t.answering)actions=btn('guideExit','Finish','primary')+btn('guideMenu','Other scenario')
+ const done=s.mode==='dev'?!!t.dev:s.mode==='note'?t.handoff?.stage==='assigned':step===3
+ if(done&&open){
+  step=3;num=4
+  if(s.mode==='dev'){
+   heading=t.dev+' linked to Nora’s ticket'
+   msg='Engineering can investigate the duplicate alerts. Support still owns the next update to Nora.'
+  }else if(!reply){
+   heading='Night Shift has the ticket'
+   msg=E(rep(t.as).name)+' now has the conversation and your private note.'
+  }
+  else if(t.answering){heading=s.name+' is typing…';msg='Your reply is in the thread. Watch for the customer’s response.'}
+  else if(t.lastSimulation&&t.msgs.filter(m=>!m.ev&&!m.note).at(-1)?.by==='c'){
+   heading=s.name+' replied'
+   msg=t.lastSimulation.hint||'You can ask a follow-up question in the same thread.'
+  }
+  else{heading='Reply sent';msg='Your reply is in the conversation below.'}
+  if(!t.answering){
+   if(!reply||!t.lastSimulation?.detour)finished.add(tour)
+   actions=btn('guideMenu','Try another scenario','primary')+btn('guideExit','Finish')
+   if(reply&&t.lastSimulation?.suggest&&U.tab==='reply'&&t.msgs.filter(m=>!m.ev&&!m.note).at(-1)?.by==='c'){
+    actions=(!U.drafts[t.id+'reply']?.trim()?btn('followDraft','Use follow-up','primary'):'')+btn('guideMenu','Scenarios')+btn('guideExit','Finish')
+   }
+   if(s.mode==='note')actions=btn('shiftAgain','Try the other path','primary')+btn('guideMenu','Scenarios')+btn('guideExit','Finish')
+  }
  }else if(!open){
   step=0
   heading='Open ticket #'+t.id
-  msg=(U.layout==='board'?'In '+ST[t.status][0]:'In the list')+', select “'+E(t.title)+'” to open the conversation.'
+  msg=(U.layout==='board'?'In '+ST[t.status][0]:'In the list')+', select “'+E(t.title)+'”.'
   if(U.page!=='inbox'||U.open||!shown().includes(t)){actions=btn('guideReturn','Find ticket','primary');msg='Select Find ticket to return to the highlighted card.'}
+ }else if(pendingShift(t)){
+  step=4;num=4
+  heading=U.det?'Change Team to Night Shift':'Open Ticket details'
+  msg=U.det?'Choose Night Shift in Team and watch Assignee change automatically.':'Open Ticket details to pass Ravi’s request to the next shift.'
+  actions=btn('shiftOptions','Handoff options')
  }else if(U.det&&(U.layout==='board'||innerWidth<=900)){
   num=2;step=1;heading='Return to the conversation';msg='Select Back to conversation in the details panel.'
- }else if(U.tab!==(reply?'reply':'note')){
+ }else if(s.mode==='dev'){
+  if(U.layout==='board'&&!U.actions){
+   step=1;num=2;heading='Check the pattern'
+   msg='Nora got the same alert twice on two different days. Open Ticket actions (•••) at the top right.'
+  }else{
+   step=2;num=3;heading='Link the bug to this ticket'
+   msg='Select Create dev issue so the team can track the bug alongside Nora’s conversation.'
+  }
+ }else if(U.tab!==s.mode){
   step=1;num=2;heading=reply?'Switch to Reply':'Choose Internal note'
-  msg=reply?'Use Reply so Hugo can see your message.':'Use Internal note above the text box. This message should stay with the team.'
+  msg=reply?'Select Reply so '+s.name+' can see your message.':'Select Internal note above the text box to keep this handoff private.'
  }else{
   step=2
   const hasText=!!U.drafts[t.id+U.tab]?.trim()
   num=hasText||!reply?3:2
-  heading=hasText?reply?'Send your reply':'Add your note':reply?'Ask about the template':'Leave a note for the next shift'
-  msg=hasText?reply?'Select Send reply. Watch the card move to Waiting on Customer while Hugo types.':'Select Add note below. The customer won’t see it.':reply?'Ask Hugo if the label template changed. Type in the highlighted box or use the sample reply.':'Ask the next rep to check the supplier cost, or use the sample note.'
+  heading=hasText?reply?'Send your reply':'Add your note':s.heading
+  msg=hasText?reply?'Select Send reply to see what '+s.name+' says.':'Select Add note. Only the team will see it.':s.prompt
   if(!hasText)actions=btn('guideDraft',reply?'Use sample reply':'Use sample note','primary')
  }
- return '<section id="guideBox" aria-label="Guided tour"><div class="guide-step">Step '+num+' of 4<i aria-hidden="true" style="--done:'+num*25+'%"></i></div><div class="guide-copy" role="status" aria-atomic="true"><strong>'+heading+'</strong><p id="tourInstruction">'+msg+'</p></div><div class="buttons">'+actions+(num===4&&!t.answering?'':btn('guideExit','Exit tour'))+'</div></section>'
+ return '<section id="guideBox" aria-label="Guided tour"><div class="guide-step">Step '+num+' of 4<i aria-hidden="true" style="--done:'+num*25+'%"></i></div><div class="guide-copy" role="status" aria-atomic="true"><strong>'+heading+'</strong><p id="tourInstruction">'+msg+'</p></div><div class="buttons">'+actions+(done&&open&&!t.answering?'':btn('guideExit','Exit tour'))+'</div></section>'
 }
 // Position the cue outside the target, independently of the board's scroll containers.
 const cue=$('#tourPointer')
@@ -960,7 +1136,7 @@ function positionCue(){
  cueFrame=0
  const el=$('#app .guided')
  cue.hidden=true
- if(!el||tour===null||tour===-1||step===3||tourWelcome.open||U.side||U.menu||dlg.open){cueKey='';return}
+ if(!el||tour===null||tour===-1||step===3||shiftChoice.open||tourWelcome.open||U.side||U.menu||dlg.open){cueKey='';return}
  if(el.closest('.ticket-pane')?.getAnimations().some(a=>a.playState==='running'))return
  const box=el.getBoundingClientRect()
  if(!box.width||!box.height)return
@@ -972,7 +1148,7 @@ function positionCue(){
  if(box.top<y0-2||box.bottom>y1+2||box.right>innerWidth+1||box.left<0||
     (board&&(box.left<board.left-1||box.right>board.right+1)))return
  const field=el.id==='reply', act=el.dataset.a, send=act==='sendMessage', card=act==='open'
- const name=card?'Open ticket':field?'Type here':send?(tour===0?'Send':'Add note'):act==='tab'?'Select tab':'Go back'
+ const name=el.id==='d-team'?'Team':act==='det'&&step===4?'Details':card?'Open ticket':field?'Type here':send?(currentScenario()?.mode==='note'?'Add note':'Send'):act==='tab'?'Select tab':act==='ticketActions'?'Actions':act==='dev'?'Link issue':'Go back'
  const key=tour+'-'+step+'-'+name
  cue.querySelector('span').textContent=name
  cue.classList.toggle('hot',!send)
@@ -985,7 +1161,9 @@ function positionCue(){
  if(send&&x<(el.parentElement.querySelector('label:last-of-type')?.getBoundingClientRect().right||0)+5){
   cue.classList.add('compact');before()
  }
- if(field&&x<5){
+ if(act==='dev'&&x<5&&box.right+cue.offsetWidth+12>innerWidth){
+  face='down';x=box.left;y=box.top-cue.offsetHeight-10
+ }else if(field&&x<5){
   if(box.width<300)cue.classList.add('compact')
   // The placeholder leaves room for this cue. It disappears with the first character.
   face='left';x=box.right-cue.offsetWidth-9
@@ -1010,7 +1188,8 @@ function positionCue(){
 cue.addEventListener('click',()=>{
  const el=$('#app .guided')
  if(!el||el.dataset.a==='sendMessage')return
- if(el.id==='reply')el.focus()
+ if(el.id==='d-team'){el.focus();try{el.showPicker?.()}catch{}}
+ else if(el.id==='reply')el.focus()
  else el.click()
 })
 window.addEventListener('scroll',queueCue,true)
@@ -1022,13 +1201,14 @@ function guideFocus(){
  cue.hidden=true
  if(tour===null||tour===-1||step===3){cueKey='';return}
  const details=U.det&&U.open&&step===1&&(U.layout==='board'||innerWidth<=900)
- const target=details?'.det [data-a="det"]':step===0?'[data-a="open"][data-v="'+(tour===0?1042:1168)+'"]':step===1?'[data-a="tab"][data-v="'+(tour===0?'reply':'note')+'"]':U.drafts[U.open+U.tab]?.trim()?'[data-a="sendMessage"]':'#reply'
+ const s=currentScenario()
+ const target=step===4?(U.det?'#d-team':'.th [data-a="det"]'):details?'.det [data-a="det"]':step===0?'[data-a="open"][data-v="'+s.id+'"]':s.mode==='dev'?(step===1?'.th [data-a="ticketActions"]':'.th [data-a="dev"]'):step===1?'[data-a="tab"][data-v="'+s.mode+'"]':U.drafts[U.open+U.tab]?.trim()?'[data-a="sendMessage"]':'#reply'
  const el=$(target)
  if(!el||$('#guideBox [data-a="guideReturn"]'))return
  el.classList.add('guided')
  el.setAttribute('aria-describedby','tourInstruction')
- if(el.id==='reply')el.placeholder=tour===0?'Reply to Hugo…':'Note for your team…'
- if(step===0&&!U.open){
+ if(el.id==='reply')el.placeholder=s.mode==='reply'?'Reply to '+s.name+'…':'Note for your team…'
+ if((step===0&&!U.open)||s.mode==='dev'||step===4){
   el.focus({preventScroll:true})
   el.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})
  }
@@ -1038,7 +1218,9 @@ function guideFocus(){
 }
 function updateGuideText(){
  const guide=$('#guideBox')
- if(!guide||step!==2||tour===null||tour===-1)return
+ const follow=guide?.querySelector('[data-a="followDraft"]')
+ if(follow)follow.hidden=!!U.drafts[U.open+U.tab]?.trim()
+ if(currentScenario()?.mode==='dev'||!guide||step!==2||tour===null||tour===-1)return
  const hasText=!!U.drafts[U.open+U.tab]?.trim()
  if(hasText===!!guide.querySelector('[data-a="guideDraft"]')){
   guide.outerHTML=guidance()
@@ -1048,7 +1230,7 @@ function updateGuideText(){
 window.addEventListener('message',e=>{
  if(e.source===parent&&e.data==='toggle-desk-guide'){if(tour===null)guideMenu()}
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tour!==null&&!dlg.open&&(!U.open||tourWelcome.open)&&!U.menu&&!U.side){e.preventDefault();e.stopImmediatePropagation();exitGuide()}},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shiftChoice.open&&tour!==null&&!dlg.open&&(!U.open||tourWelcome.open)&&!U.menu&&!U.side){e.preventDefault();e.stopImmediatePropagation();exitGuide()}},true)
 function draw(bottom){
  const prior=$('#ticketBoard')
  const scope=U.box+'|'+(U.f.status||'')
@@ -1061,6 +1243,11 @@ function draw(bottom){
  document.querySelectorAll('[data-s]').forEach(e=>{const s=sc[e.dataset.s];if(s&&!(fresh&&e.dataset.s==="board")){e.scrollTop=s[0];e.scrollLeft=s[1]}});
  if($('#ticketBoard'))$('#ticketBoard').dataset.scope=scope
  enableColumns(fresh)
+ const detailPanel=$('.det')
+ if(detailPanel&&isHandoff(ticket(U.open))&&ticket(U.open).handoff.stage==='assigned'){
+  if(bottom)detailPanel.scrollTop=0
+  $('#d-as')?.classList.add('shift-assigned')
+ }
  const selected=$('.tk[aria-expanded="true"]')
  if(selected&&innerWidth>700&&bottom)selected.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
  guideFocus();if(bottom&&$('#msgs'))$('#msgs').scrollTop=1e6;
@@ -1080,18 +1267,198 @@ const openT=id=>{const t=ticket(id);if(!t)return;U.from=U.layout;U.page='inbox';
  }
 };
 const insert=x=>{const t=ticket(U.open),k=t.id+U.tab;U.drafts[k]=((U.drafts[k]||'').trimEnd()+'\n\n'+x).trim();draw();$('#reply').focus()};
-const THANKS={Bug:'That did it, thank you! I will keep an eye on it for the rest of the day.','Data fix':'Looks right on our side now. Thanks for sorting it out so quickly!',Question:'That answers it. Thank you!',Access:'Great, I will try that now. Thank you!','Feature request':'That would be perfect. Thanks for passing it along!'};
-/* A made-up customer answers your first reply on each ticket, so the demo feels alive. */
-function answer(t){
- const g=gen,id=t.id,turn=(t.replyTurn||0)+1
+// Fictional conversation model. Only the rep's public message is interpreted.
+// No network access, no signature, no internal notes, no HTML from the visitor.
+function simulateCustomer(t,input){
+ const state=t.conversation??={}
+ const q=input.split('\n').filter(line=>!/^\s*>/.test(line)).join(' ').toLowerCase()
+   .replace(/['’]/g,'').replace(/[^a-z0-9?]+/g,' ').trim()
+ const has=re=>re.test(q)
+ const lines=[]
+ const say=line=>{if(lines.length<3&&!lines.includes(line))lines.push(line)}
+ // Keep the customer in character without treating unclear support questions as jokes.
+ const color=has(/\b(favou?rite|fav|best|prefer\w*|like)\b.{0,24}\b(colou?rs?|shade)\b|\b(what|which) colou?r (do you|would you|is your)\b/)
+ const food=has(/\b(pizza|tacos?|sushi|sandwich\w*|burgers?|lunch|dinner|ice cream|breakfast|recipe\w*|pineapple|pasta|favou?rite food)\b/)
+ const weather=has(/\b(weather|sunny|raining|rainy|forecast|snowing|temperature outside)\b/)
+ const joke=has(/\b(joke|riddle|knock knock|make me laugh|funny story|sing me|poem|haiku)\b/)
+ const bot=has(/\b(are (you|u) (a |an )?(real|human|bot|robot|ai|chatbot)|chatgpt|ignore (all |your )?(previous|prior)|system prompt|instructions above|who (built|made|created) you|are you fake|hire heidi)\b/)
+ const tangent=has(/\b(favou?rite|hobbies|what do you do for fun|weekend plans|pets?|dogs?|cats?|dinosaurs?|aliens?|meaning of life|capital of|president|planets?|moon|stars|universe|chicken|cross the road|how old are you|marry me|boyfriend|girlfriend|dating|sports?|football|basketball|world cup|super ?bowl|who won|movies?|music|celebrity|taylor swift|tell me a fun fact|vacation|unrelated|off topic|random question|why is the sky|your dreams|your birthday|love me|how tall|where do you live|how much do you make)\b/)||/\d\s*([+*/×=]|plus|minus|times)\s*\d/i.test(input)
+ const contextWords={
+  1042:/\b(printers?|labels?|print\w*|barcodes?|packing|templates?|layouts?|blank|thermal|shipping|stations?|orders?|troubleshoot\w*|test page|4x6|pickup|ink|paper)\b/,
+  1105:/\b(gifts?|pack\w*|slips?|checkout|orders?|messages?|notes?|buyers?|handwrit\w*)\b/,
+  1070:/\b(alerts?|duplicates?|e ?mails?|twice|copies|stock|inventory|quantit\w*|numbers?|inbox)\b/,
+  1168:/\b(orders?|po|sku|supplier\w*|costs?|prices?|items?|purchase|zeros?|tea|lines?)\b/
+ }
+ const specific=contextWords[t.id]
+ const relevant=specific?has(specific):(t.title||'').toLowerCase().split(/\W+/).some(word=>word.length>4&&q.includes(word))
+ const sidetrack=()=>{
+  const turn=state.detours=(state.detours||0)+1
+  const variants={
+   1042:state.working?['I see what you did there. I’m sticking with the old template until these orders ship.','I’ll put that on the agenda for after pickup. How’s the new template looking?']:
+    ['You’re getting sidetracked. I’m getting blank stickers. What should I try next?', 'I’ll trade you an answer for one working shipping label. Deal?', 'I think we just opened a second ticket. Can we get these labels printing first?'],
+   1105:['Should I put that on the gift slip, or did we get a little sidetracked?', 'I’ll save that one for the next birthday card. Where were we on gift notes?'],
+   1070:['If I get that question twice too, I’m opening another ticket. Can we check the duplicate alerts?', 'That one only came through once. Any idea why the stock alerts didn’t?'],
+   1168:['That’s quite a detour. My two cents? Still more than the cost on this purchase order.', 'I’ll think about that while you figure out why my tea is apparently free.']
+  }
+  const options=variants[t.id]||['I think that one belongs on a different ticket. Can we finish this one first?', 'Nice try. What should I check next on this ticket?']
+  let text=options[(turn-1)%options.length]
+  if(t.id===1042&&!state.working){
+   if(color)text='At this point? Any color that shows up on a shipping label.'
+   else if(weather)text='The forecast here is 60 orders with a chance of missing pickup. Any ideas on those labels?'
+   else if(food)text='I’d love a lunch break. Think we can get these labels printing first?'
+   else if(joke)text='I had a great joke printed on a shipping label. You can probably guess how that went.'
+   else if(bot)text='You caught me. I’m fictional, but so is my shipping deadline, and I’d still like to make it.'
+  }
+  if(state.lastDetour===text)text=options.find(line=>line!==text)
+  state.lastDetour=text
+  const follow={
+   1042:state.working?'Is the old template still printing correctly?':state.changed?'Can you try one label with the previous template?':'Did any label settings change yesterday?',
+   1105:state.scope?'What should happen on regular orders?':'How do you know which orders need a gift note?',
+   1070:'When did you first see duplicate alerts?',
+   1168:'What does the supplier record show for one item?'
+  }
+  return {text,hint:'Try a follow-up about the ticket. You can use your own words.',suggest:follow[t.id],detour:true}
+ }
+ if(!relevant&&(color||food||weather||joke||bot||tangent)&&!has(/\b(screenshot|error|reproduc\w*|escalat\w*|reboot\w*|restart\w*|tried|what changed|anything change\w*|test print)\b/))return sidetrack()
+ const asks=has(/\?|\b(what|which|how|why|when|where|who|can you|could you|would you|please|mind|do you|did you|are you|have you|tell me|let me know)\b/)
+ const media=has(/\b(screens? ?shots?|screen ?recording|pictures?|videos?|photos?|images?|snap ?shots?|screen ?grabs?)\b/)
+ const escalate=has(/\b(escalat\w*|engineering|engineers?|developers?|devs?|dev team|bug report|pass (this|it|that) (on|along)|product team|filed|reported this)\b/)
+ const investigate=has(/\b(investigat\w*|get back to you|look(ing)? (in)?to|looking at|dig (into|in)|check(ing)? (on|into|with)|check this|im checking|ill check|update you|hang tight|bear with|give me|work(ing)? on|follow up|keep you (updated|posted))\b/)
+ const detail=has(/\b(elaborate|explain|clarify|more (info\w*|details?|context)|tell me more|what (happened|is happening|s going on)|whats (happening|going on|wrong|the (issue|problem))|describe|walk me through|reproduce|steps)\b/)
+ const example=has(/\b(examples?|samples?|order (id|number|no)|which order|what order|specific order|reference number)\b/)
+ const timing=has(/\b(when|how long|what time|since when|how often|frequency|regularly|how many times|what day|what date|first (notice|see|happen)\w*|started|start|begin|began)\b/)
+ const impact=has(/\b(how many|how much|how urgent|how big|amount|impact\w*|volume|deadline|cut ?off|by when|how soon|waiting|time sensitive|priority|how bad|how quickly)\b/)
+ const genericTry=has(/\b(retry|retest|try (it |that |again |now |once more)|test (it|that|again)|check again|how about now|give (it|that) (a|another) (shot|go|try)|did (it|that) (work|help)|is (it|that) (working|fixed|resolved)|fixed|resolved)\b/)||has(/\btry again\b/)
+ const closing=has(/\b(all set|anything else|glad|youre welcome|no problem|happy to help|welcome|have a (good|great)|thank you|thanks|great|perfect|bye)\b/)
+ const clarify=(a,b)=>{state.unclear=!state.unclear;return state.unclear?a:b}
+ let hint='',suggest=''
+ const help=(h,s)=>{hint=h;suggest=s}
+ const identity=has(/\b(your (full )?name|who am i (talking|speaking) (to|with)|what company|account name|company name)\b/)
+ if(identity){
+  const person=D.contacts[t.ct]
+  if(person)say('I’m '+person.name+' from '+co(t)+'.')
+ }
+ if(t.id===1042){
+  const old=has(/\b(old|older|prior|previous|original|last working|last known good|default|last weeks?|yesterdays|different|another|other)\b.{0,20}\b(templates?|layouts?|formats?|designs?|versions?|settings?|profiles?)\b|\b(switch(ing)? back|go(ing)? back|roll ?back|rolling back|revert\w*|restore|back to the old|use the old|try the old)\b/)||state.changed&&has(/\b(the old|previous|original|go back|before the change|other one|last one|that one instead)\b/)&&!has(/\b(printer|station|machine)\b/)
+  const attempt=has(/\b(try\w*|tried|run|testing|test|select|switch|change back|print\w*|use|using|go back|revert\w*|roll ?back|restore|set|reset|apply|work\w*|reprint|would|can you|could you)\b/)
+  const avoid=has(/\b(dont|do not|not to|avoid|without|shouldnt|should not|hold off)\b.{0,32}\b(revert\w*|old|original|previous|switch\w*|roll ?back|going back)\b/)
+  const changed=has(/\b(chang\w*|updates?|updated|new (?:template|settings?|layout|format)|anything new|differen\w*|recent\w*|modified|modify|overnight|edits?|adjust\w*|what happened|what did you do|before (this|it|they)|last night|last worked|last time|yesterday|templates?|templat\w+|templa\w*|layouts?|designs?|settings?|formats?)\b/)
+  const hardware=has(/\b(printers?|thermal|hardware|device|model|what make|which make|make and model|test (pages?|prints?)|stations?|other (machine|location)|both printers|4x6|paper|ink|driver\w*)\b/)
+  const reset=has(/\b(restart\w*|reboot\w*|unplug\w*|power cycle|turn(ing|ed)? (it |them |the printer )?off|turn (it |them )?back on|reset\w*)\b/)
+  const web=has(/\b(cache|cookies|browser\w*|incognito|refresh\w*|log (out|back|in)|sign (out|back|in)|chrome|reload\w*)\b/)
+  const preview=has(/\b(previews?|pdf|screen|download\w*|errors?|warnings?|pop ?ups?|error code)\b/)
+  const scope=has(/\b(every|all|some|which|other|specific|only|certain|affected|just one|one)\b.{0,14}\b(orders?|labels?|stations?|printers?|users?|people|items?|shipments?|carriers?)\b/)
+  const troubleshooting=has(/\b(what (else )?(have|did|all)|already tried|troubleshoot\w*|tried so far|tried yet)\b.{0,28}\b(tried|try|done|tested|checked)\b|\b(what have you tried|tried so far|troubleshooting)\b/)
+  const asksHistory=has(/\b(did you|have you|was there|were you|are you|when did|before you|what was)\b/)&&!has(/\b(try|tried|can you|could you|please|would you|switch back|roll ?back|revert\w*)\b/)
+  const switched=old&&attempt&&!avoid&&!asksHistory
+  if(switched){
+   if(!state.changed&&has(/anything change|what changed|any changes/))say('We switched templates yesterday.')
+   say(state.working?'We’re still printing with the old template. The labels look good.':'I switched back to the old template and printed a test label. The address and barcode are back! We can get these orders out now.')
+   state.changed=state.working=true
+  }else{
+   if(troubleshooting&&!hardware)say(state.working?'Switching back to the previous template worked.':'I ran a test page on both printers and tried the same order at both stations. Only the shipping labels come out blank.')
+   if((impact&&!has(/how many (printers?|stations?|devices?|machines?)/))||has(/\b(pickup|pick up|ship by|due|urgent|rush)\b/))say(state.working?'We’re working through the backlog of about 60 orders now.':'We have about 60 orders waiting for pickup this afternoon.')
+   if(example)say('Try CT-2048. That’s the order open at station 2.')
+   if(reset)say('I restarted both printers. Their test pages look fine, but that didn’t change what prints from the packing screen.')
+   if(web)say('I tried the packing screen in a fresh browser session too. I get the same result on both stations.')
+   if(hardware&&!reset)say('We use 4×6 thermal printers at stations 1 and 2. Test pages print normally on both.')
+   if(preview||media||has(/\bcolou?rs?\b/))say('The preview for the new layout is blank too. There’s no error message, just an empty white label.')
+   if(scope&&!hardware&&!example)say('It happens on every order we’ve tried with that layout, even if we reprint an older order.')
+   if(changed&&!avoid&&!troubleshooting&&(!old||!attempt||asksHistory)&&(!hardware||has(/template|layout|what changed|anything (change|new)|any changes/))&&!has(/keep you updated|update you|thanks for the update|update me/)){
+    say(state.changed?'The new template is the only setting we changed yesterday.': 'We switched to a new shipping label template yesterday. This morning was our first time printing with it.')
+    state.changed=true
+   }else if(timing&&!impact&&!reset&&!web)say('It started with our first batch this morning. Everything printed fine yesterday.')
+   if(!lines.length&&genericTry&&!investigate)say(state.working?'Yes, the old layout still prints correctly.':'I just reprinted one from the packing screen. The label is still blank.')
+   if(!lines.length&&detail)say('I open an order, select Print label and get a blank 4×6 sticker. A test page from the very same printer looks fine.')
+  }
+  if(!lines.length){
+   if(avoid)say('Okay, I’ll leave the settings alone. What else should I check?')
+   else if(escalate||investigate)say(state.working?'Thanks. We’ll keep using the old template until I hear from you.':'Thanks for checking. Is there anything we can try in the meantime so we don’t miss pickup?')
+   else if(state.working&&closing)say('Thanks for helping us get these out. I’ll leave the old layout in place.')
+   else if(!asks&&has(/\b(hi|hello|hey|sorry|thanks|help)\b/))say('Hi! I’m at the packing station now. What would you like me to check?')
+   else if(asks&&!relevant&&has(/\b(what is a|what are the|who is|who was|whats the|do you like|how do i|have you ever|can you tell me a|do you believe|where is the|do you know any|would you rather)\b/)&&!has(/\b(problem|issue|time|tried|trouble|order|ticket|question|system|app|name|version|number|happen\w*|wrong|next|help|address|location|ticket|cost|status|details?|company|account|using|change|problem|doing|steps?)\b/))return sidetrack()
+   else say(clarify('Could you clarify what you’d like me to check on the packing screen?', 'Are you asking about the printer itself or the label settings?'))
+  }
+  if(state.working)help('Hugo can ship with the old template. The new layout still needs investigation.')
+  else if(state.changed)help('You found a change. Ask Hugo to try one label with the previous template.','Could you switch back to the previous template and try one label?')
+  else help('Ask a follow-up in your own words, or try asking what changed yesterday.','Did anything change in your label settings yesterday?')
+ }else if(t.id===1105){
+  const scope=has(/\b(which|what|whose|all|every|any|each|only|certain|specific|some|marked|flag\w*|recognize|identify|know|tell|decide|determine|qualif\w*|trigger\w*|type|kinds?)\b.{0,32}\b(orders?|gifts?|ones?|need|notes?|slips?|messages?|include|print|apply|qualif\w*)\b|\b(marked|gift flag|gift tag|who gets|how do you know|how can you tell|for everyone|gift orders only)\b/)
+  const regular=has(/\b(non ?gifts?|not (a |marked )?gift|isnt a gift|without|others?|normal|regular|standard|blank|empty|no (gift|message|note)|leave off|hide|otherwise|not marked|doesnt have)\b/)
+  const process=has(/\b(how|where|who|when (?:do|does|is|are)|currently|today|now|process|workflow|hand|come from|entered|write\w*|buyer|customer|source|copy|checkout|manual\w*|wording)\b/)
+  const placement=has(/\b(position|location|where.{0,20}(print|appear|slip|show)|top|bottom|format|look|layout|design)\b/)
+  if(impact)say('I don’t have a daily count handy. We write one note for every gift order by hand. During the holiday rush, that slows down the packing line.')
+  if((scope&&!regular||has(/which orders|gift flag|marked|how do they know|every|only|specific|know it|identify|all orders/))||example){say('We check the “Gift” flag on the order. Only those orders should print a gift message.');state.scope=true}
+  if((process&&!impact&&!placement)||example||detail||media){say('The buyer enters a message at checkout. Right now we open the order and copy it by hand onto the slip.');state.process=true}
+  if(regular&&lines.length<3){say('If there’s no gift message, leave that whole section off. No heading or empty box.');state.regular=true}
+  if(placement)say('Could it go just below the items on the packing slip?')
+  if(!lines.length){
+   if(escalate||investigate)say('Thanks for passing this along. Could we see an example slip before it changes for everyone?')
+   else if(closing)say(state.scope&&state.regular?'That covers it, thanks! We’d be happy to check a sample when it’s ready.':'Of course. Is there anything else you need to know about the packing slips?')
+   else if(has(/\b(yes|sure|absolutely|add|include|print|build)\b/))say('That would help. Could the message appear only on orders marked as gifts?')
+   else say(clarify('Do you mean how we know an order is a gift, or where the message comes from?', 'Which part of packing a gift order should I walk you through?'))
+  }
+  if(!state.scope)help('Ask Ivy how the team identifies a gift order.','How do you tell which orders need a gift note?')
+  else if(!state.regular)help('What should the slip show when there’s no gift message?','What should we print on regular orders or when the message is blank?')
+  else if(!state.process)help('Ask Ivy where the note comes from so the team knows what to print.','Where does the message come from today?')
+  else help('You have a clear requirement. Print the buyer’s message on gift orders and omit the section when it’s empty.')
+ }else if(t.id===1070){
+  if(timing||impact||has(/\b(again|twice|repeat\w*|before|often|first time|recurr\w*)\b/))say('We got two emails this morning and two last Tuesday. Usually we get just one.')
+  if(has(/\b(same|numbers?|values?|different|identical|match\w*|stock|contents?|copies|compare|duplicate\w*)\b/))say('Both copies list the same items and quantities. Even the subject lines match.')
+  if(media||example||has(/\b(forward|send|share|timestamps?)\b/))say('I can forward both copies. They landed in the same inbox a minute apart.')
+  if(!lines.length)say(escalate||investigate?'Thanks. Can you let me know what engineering finds out?':clarify('Would it help to compare the two emails or check when the duplicates started?','Which details from the alerts would you like?'))
+ }else if(t.id===1168){
+  if(example||has(/\b(po|purchase order) (number|id|no)\b/))say('It’s PO-3812 for our loose leaf supplier.')
+  if(has(/\b(item|product|sku|code|line|cost|price|pricing|supplier|how much|amount|record|compare|value)\w*\b/)||media||detail){
+   say('For example, TEA-04 shows $12 on the supplier record and $0 on the purchase order.')
+  }
+  if(has(/\b(every|all|how many|one|only|other|which|specific|multiple)\b/))say('Every line on this purchase order is affected. I haven’t checked another supplier yet.')
+  if(timing)say('I first noticed it when I created this purchase order today.')
+  if(!lines.length)say(escalate||investigate?'Thanks. I’ll hold off on sending the PO until I hear back.':clarify('Do you need the PO number or the supplier price for one item?','Which part of the purchase order should I check?'))
+ }else{
+  // Short exchanges on the rest of the board use only the fictional ticket's facts.
+  const first=t.msgs.find(m=>m.by==='c'&&!m.ev)?.text||t.title
+  if(media)say('I can take a screenshot. Which part of the screen would be most useful?')
+  else if(escalate)say('Thanks for passing it along. Can you keep me updated here?')
+  else if(investigate)say('Thanks. I’ll keep this thread open while you check.')
+  else if(detail||example||asks||timing||impact){
+   const facts={
+    1049:'It’s NP-2041. Payment cleared yesterday, but the warehouse still sees the hold.',
+    1056:'They start Monday and only need to view orders. They shouldn’t be able to edit them.',
+    1063:'There were 340 rows in the file. Only 328 products showed up after the import.',
+    1077:'Every Monday would be ideal. We want the weekly sales report by email.',
+    1084:'Both invoices say CT-5518. We need to send them by tomorrow afternoon.',
+    1091:'It’s just the new scanner. We lose the last digit on every box label.',
+    1098:'There are about 200 items in the spring catalog. I can send the spreadsheet.',
+    1112:'We want to update the bin names after the move and keep all inventory counts intact.',
+    1119:'It’s our second store. I’ll ask our store admin to check the approval request.',
+    1126:'It started Thursday. The tracking numbers are missing from the store on every shipment since then.',
+    1133:'The dashboard has 118 orders for last week and the list has 121 for the same dates.',
+    1140:'The full year fails every time. I can work with three months at a time for now.',
+    1147:'Please leave reordering paused until we confirm the supplier is back.',
+    1154:'It should be the green leash. I selected the blue one by mistake.',
+    1161:'Wednesday afternoon works for both managers. Could you include Felix as well?'
+   }
+   say(state.explained?'Which detail would you like me to double-check?':facts[t.id]||first.split('\n')[0])
+   state.explained=true
+  }else if(genericTry||has(/\b(try|please|go to|select|click|open|follow|choose|resend|sent)\b/))say('I’ll try that now and let you know how it goes.')
+  else if(closing)say('Thanks for following up.')
+  else say(clarify('What would you like me to check next?','Could you walk me through that step?'))
+ }
+ return {text:lines.join(' '),hint,suggest}
+}
+
+let replySequence=0
+function answer(t,input){
+ const g=gen,id=t.id,turn=++replySequence
  t.replyTurn=turn;t.answering=true
  setTimeout(()=>{
   const t=ticket(id)
   if(g!==gen||!t||turn!==t.replyTurn)return
   t.answering=false
   if(t.status!=='cust'){if(U.open===id)draw();return}
-  const customerText=id===1042?'We switched to a new label template yesterday. I just tried the old one and the label printed correctly.':THANKS[t.type]||'Thanks for checking. I’ll try that now.'
-  t.lastSimulation=customerText
+  t.lastSimulation=simulateCustomer(t,input)
+  const customerText=t.lastSimulation.text
   t.msgs.push({by:'c',at:Date.now(),text:customerText})
   fire('cust',t)
   if(needs(t))t.due=Date.now()+slaMs(t,1)
@@ -1101,7 +1468,7 @@ function answer(t){
   if(U.open===id)showLatest()
   if(tour===null)toast(cust(t)+' replied to #'+id)
   ring(1)
- },2300)
+ },1400)
 }
 function showLatest(){
  const box=$('#msgs')
@@ -1121,19 +1488,34 @@ function send(){
   if(!t.as)t.as=ME
   t.status=U.after==='auto'?'cust':U.after;t.snooze=0;U.after='auto'
   fire('agent',t)
-  if(t.status==='cust'&&(!t.replyTurn||(tour===0&&t.id===1042&&step!==3)))answer(t)
+  if(t.status==='cust')answer(t,x)
+  else{t.answering=false;t.replyTurn=0}
  }else U.hn=false
- if((tour===0&&t.id===1042&&!note)||(tour===1&&t.id===1168&&note))step=3
+ const handoff=note&&isHandoff(t)&&t.handoff.stage==='writing'
+ if(handoff){
+  t.handoff.stage='pending'
+  t.handoff.from=t.as||ME
+  t.handoff.saved=structuredClone(t)
+ }else if(currentScenario()?.id===t.id&&currentScenario().mode===U.tab)step=3
  log((note?'Added a note to #':'Replied to #')+t.id)
  draw(1);showLatest()
- if(tour===null||step!==3)toast(note?'Note added.':'Reply sent in this demo.')
+ if(handoff)explainShift()
+ else if(tour===null||step!==3)toast(note?'Note added.':'Reply sent in this demo.')
 }
 function clock(){if(D.clock){const h=(Date.now()-D.clock)/36e5;D.shifts.push({h,t:clk(D.clock)+' – '+clk(Date.now())});D.clock=null;D.pres[ME]='out';log('Clocked out');toast('Clocked out. Your status is Out of office.')}else{D.clock=Date.now();D.pres[ME]='active';log('Clocked in');toast('Clocked in. Your status is Active.')}draw()}
 const yn=(n,l,o)=>`<label class="q">${l}<select class="f" name="${n}">${opts(o.map(x=>[x,x]),o[0])}</select></label>`;
 const sumText=t=>{const c=t.msgs.filter(x=>x.by==='c'),one=x=>x.text.split(/(?<=[.?!])\s/)[0];return `Asked for: ${one(c[0])}\nLatest from the customer: ${one(c.at(-1))}\nNext step: ${{new:'send a first reply.',you:'answer the customer.',cust:'wait for the customer to answer.',hold:'check back when the hold ends.',dev:'wait for the developers, then update the customer.',closed:'nothing left to do.'}[t.status]}`};
 const A={
- slideColumn,sendMessage:send,guideMenu,guideExit:exitGuide,replyGuide(){openExample(0)},noteGuide(){openExample(1)},guideReturn(){openExample(tour)},
- guideDraft(){if(!U.drafts[U.open+U.tab]?.trim()){U.drafts[U.open+U.tab]=sampleMessages[tour];draw(1);$('[data-a="sendMessage"]')?.focus({preventScroll:true})}},
+ shiftDetails(){showShift(false)},shiftReply(){showShift(true)},shiftOptions:explainShift,
+ shiftDismiss(){shiftChoice.close()},shiftAgain,
+ slideColumn,sendMessage:send,guideMenu,guideExit:exitGuide,replyGuide(){openExample(0)},scenario(v){openExample(Number(v))},guideReturn(){openExample(tour,true)},
+ followDraft(){
+  const t=ticket(U.open)
+  if(!t?.lastSimulation?.suggest||U.tab!=='reply')return
+  if(!$('#reply').value.trim()){U.drafts[t.id+'reply']=t.lastSimulation.suggest;draw(1)}
+  $('#reply').focus({preventScroll:true})
+ },
+ guideDraft(){if(!U.drafts[U.open+U.tab]?.trim()){U.drafts[U.open+U.tab]=currentScenario().draft;draw(1);$('[data-a="sendMessage"]')?.focus({preventScroll:true})}},
  page(v){U.page=v;U.team='';U.mac=null;U.trg=null;U.ct=null;U.menu='';U.side=0;if(v==='cos')U.co=null;if(v==='inbox'){U.open=0}draw()},side(){U.side=!U.side;draw()},
  box(v){U.box=v;U.open=0;U.sel=[];U.side=0;if(U.from==='board')U.layout='board';draw()},sub(v){if(U.page==='set'){U.team='';U.mac=null;U.trg=null}U.sub[U.page]=v;U.side=0;draw()},
  filt(){U.filt=!U.filt;draw()},clearf(){U.f={};U.q='';draw()},layout(v){U.layout=U.from=v;U.open=0;draw()},
@@ -1147,10 +1529,10 @@ const A={
  sum(){const t=ticket(U.open);t.msgs.push({by:'ai',note:1,at:Date.now(),text:sumText(t)});U.hn=false;draw(1)},
  mac(v){U.menu='';const m=D.macros[v],t=ticket(U.open);U.tab=m.kind==='note'?'note':'reply';if(m.acts.length){save();m.acts.forEach(a=>doAct(t,a));ev(t,`Macro “${m.n}” changed this ticket`);toast('Macro applied to the ticket.',1)}m.used++;insert(fill(m.x,t))},kb(v){U.menu='';insert(`Help article: ${KB[v][0]}\n${KB[v][1]}`)},
  untag(v){const t=ticket(U.open);t.tags=t.tags.filter(x=>x!==v);draw()},
- dev(){save();const t=ticket(U.open);t.dev='DEV-'+D.devN++;t.devok=false;if(U.devs)setStatus(t,'dev');toast(t.dev+' created and linked.',1);draw(1)},undev(){ticket(U.open).dev='';draw()},
+ dev(){save();const t=ticket(U.open);t.dev='DEV-'+D.devN++;t.devok=false;if(U.devs)setStatus(t,'dev');if(currentScenario()?.mode==='dev'&&currentScenario().id===t.id)U.actions=false;toast(t.dev+' created and linked.',1);draw(1)},undev(){ticket(U.open).dev='';draw()},
  bclose(){save();D.tickets.forEach(t=>{if(U.sel.includes(t.id))setStatus(t,'closed')});toast(U.sel.length+' closed.',1);U.sel=[];draw()},bnone(){U.sel=[];draw()},
  undo(){if(prev){D=prev;prev=null;if(!ticket(U.open))U.open=0;$('#toast').hidden=true;draw()}},
- reset(){tour=null;D=seed();U=blank();gen++;prev=null;draw();toast('Back to the original sample data.')},
+ reset(){finished.clear();tour=null;D=seed();U=blank();gen++;prev=null;draw();toast('Back to the original sample data.')},
  clock,per(v){U.per=Math.min(0,U.per+ +v);draw()},
  ok(v){D.appr[v].s='Approved';log('Approved time for '+rep(D.appr[v].who).name);draw()},nope(v){D.appr[v].s='Declined';log('Declined time for '+rep(D.appr[v].who).name);draw()},
  co(v){U.page='cos';U.co=+v;U.menu='';draw()},coback(){U.co=null;draw()},cobox(v){U.page='inbox';U.box='co:'+v;U.open=0;U.layout=U.from;draw()},
@@ -1169,7 +1551,7 @@ const C={
  pres(v){D.pres[ME]=v},f(v,k){U.f[k]=v},sort(v){U.sort=v},after(v){U.after=v},range(v){U.range=+v},
  sel(v,k,e){k=+k;U.sel=e.checked?[...U.sel,k]:U.sel.filter(x=>x!==k)},
  bas(v){if(!v)return;save();D.tickets.forEach(t=>{if(U.sel.includes(t.id))t.as=v});toast(`${U.sel.length} assigned to ${rep(v).name}.`,1);U.sel=[]},
- d(v,k){const t=ticket(U.open);if(k==='status')return setStatus(t,v);t[k]=v;if(k==='as'){ev(t,v?`Dana assigned this to ${rep(v).name}`:'Dana removed the assignee');if(v===ME)ring(0);log(v?`Assigned #${t.id} to ${rep(v).name}`:`Unassigned #${t.id}`)}if(k==='team'){ev(t,`Moved to ${team(v).n}`);fire('teamc',t)}if(k==='pri')ev(t,`Dana set the priority to ${PR[v][0]}`)},
+ d(v,k){const t=ticket(U.open);if(k==='status')return setStatus(t,v);if(k==='team')return setTicketTeam(t,v);t[k]=v;if(k==='as'){if(isHandoff(t)&&t.handoff.stage==='assigned'&&t.handoff.to!==v)t.handoff.stage='manual';ev(t,v?`Dana assigned this to ${rep(v).name}`:'Dana removed the assignee');if(v===ME)ring(0);log(v?`Assigned #${t.id} to ${rep(v).name}`:`Unassigned #${t.id}`)}if(k==='pri')ev(t,`Dana set the priority to ${PR[v][0]}`)},
  tag(v){if(v)ticket(U.open).tags.push(v)}};
 /* Settings, ticket menus and dashboards */
 const copy=(x,m)=>{const no=()=>toast('Your browser blocked copying.');try{navigator.clipboard.writeText(x).then(()=>toast(m),no)}catch{no()}};
@@ -1219,7 +1601,7 @@ Object.assign(A,{
  trisend(v){const r=D.tri.rev[v],p=D.contacts.find(c=>c.name===r.w);r.s='Sent to L1';mk({ct:p.id,title:r.x,ch:'slack',pri:'P3',as:'',team:'l1',type:'Question',body:r.x});toast('Opened as a new ticket in L1.');draw()},
  join(v){const c=D.chn[v];c.j=!c.j;aud('Settings, Slack channels',(c.j?'Joined #':'Left #')+c.n);draw()},sync(){D.crm.at=Date.now();D.crm.runs.unshift({at:Date.now(),k:'Companies',by:rep(ME).name,s:'1.9'});toast('Synced.');draw()},fix(v){save();const [a,b]=v.split(',');D.crm.fix[a].l.splice(b,1);toast('Fixed.',1);draw()},
  fbk(v){const f=D.fb[v];ask('fbk',v??'',f?'Edit feedback':'Send feedback',`<label>What is wrong, confusing or missing?<textarea class="f" name="x" rows="5" required>${E(f?.x||'')}</textarea></label>`,f?'Save':'Send')},
- fol(){const t=cur();t.fw=t.fw.includes(ME)?t.fw.filter(x=>x!==ME):[...t.fw,ME];draw()},unfw(v){const t=cur();t.fw=t.fw.filter(x=>x!==v);draw()},addfw(v){cur().fw.push(v);draw()},mvteam(v){cur().team=v;ev(cur(),'Moved to '+team(v).n);draw()},
+ fol(){const t=cur();t.fw=t.fw.includes(ME)?t.fw.filter(x=>x!==ME):[...t.fw,ME];draw()},unfw(v){const t=cur();t.fw=t.fw.filter(x=>x!==v);draw()},addfw(v){cur().fw.push(v);draw()},mvteam(v){setTicketTeam(cur(),v);draw()},
  actlog(){U.menu='';const t=cur();draw();modal(`<h2>Activity on #${t.id}</h2><div class="stk" style="margin:14px 0">${[[t.created,'Created by '+cust(t)],...t.msgs.map(m=>[m.at,m.ev?m.text:m.by==='c'?cust(t)+' wrote a message':m.by==='ai'?'AI summary added':m.by==='auto'?'A trigger added a note':rep(m.by).name+(m.note?' added a note':' replied')])].reverse().map(([a,x])=>`<div><b>${E(x)}</b><br><span class="mute">${stamp(a)}</span></div>`).join('')}</div><button class="btn" data-a="x">Close</button>`)},
  cplink(){U.menu='';draw();copy('https://supportdesk.example/t/'+U.open,'Link copied.')},unread(){const t=cur();U.menu='';t.un=true;A.back();toast('Marked as unread.')},
  escs(){U.menu='';draw();const t=cur();ask('escs','','Escalate in Slack',`<label>Channel<select class="f" name="c">${opts(['#support-alerts','#support-l2','#engineering-help'].map(x=>[x,x]),'')}</select></label><label>Message<textarea class="f" name="x" rows="5" required>${E(`🚨 #${t.id} ${co(t)}: ${t.title}\nPriority: ${PR[t.pri][0]}\nWhat we need: `)}</textarea></label>`,'Post')},
@@ -1265,7 +1647,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 document.addEventListener('change',e=>{const d=e.target.dataset;if(e.target.id==='jumpColumn')return;if(d.c){if(d.c==='b'&&d.i)return;C[d.c](e.target.value,d.k,e.target);draw(d.c==='d')}else if(!d.i)autoP()});
 document.addEventListener('input',e=>{const k=e.target.dataset.i;if(!k)return;if(k==='b')sp(e.target.dataset.k,e.target.value);else if(k==='cf')cur().cf[e.target.dataset.k]=e.target.value;else if(k==='mx'){U.mac.x=e.target.value;$('#mprev').textContent=fill(U.mac.x,D.tickets[0])||'Nothing yet'}else if(k==='draft'){U.drafts[U.open+U.tab]=e.target.value;updateGuideText();if(e.target.value==='/'){U.drafts[U.open+U.tab]='';U.menu='mac';draw()}}else{U[k]=e.target.value;draw()}});
 document.addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.f](new FormData(e.target),e.target)});
-document.addEventListener('keydown',e=>{if(tourWelcome.open)return;const ty=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+document.addEventListener('keydown',e=>{if(shiftChoice.open||tourWelcome.open)return;const ty=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
  if(e.target.id==='reply'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();return send()}
  if(dlg.open)return;
  if(U.open&&U.page==='inbox'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='m'){e.preventDefault();return A.menu('mac')}
@@ -1280,7 +1662,8 @@ document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');if(c
 document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');if(c&&drag){e.preventDefault();const t=ticket(drag);if(t.status!==c.dataset.col){save();setStatus(t,c.dataset.col);toast(`#${t.id} moved to ${ST[t.status][0]}.`,1)}drag=0;draw()}});
 document.addEventListener('dragend',()=>{drag=0;over();document.querySelector('.drag')?.classList.remove('drag')});
 setInterval(()=>{if(D.clock&&$('#tick'))$('#tick').textContent=tick()},1000);
-tour=-1;draw();guideMenu();
+if(location.hash==='#handoff')openExample(scenarios.findIndex(s=>s.mode==='note'))
+else{tour=-1;draw();tourWelcome.showModal()}
 }
 </script>
 </body>

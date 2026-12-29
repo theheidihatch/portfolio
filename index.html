@@ -298,8 +298,13 @@ footer{background:var(--ink);color:white;padding:3rem 0}footer .ink{color:white}
 #page-desk .pair{margin-bottom:1.8rem}
 @media(max-width:1000px){.profile{gap:1%;grid-template-columns:55% 44%}.profile h1{font-size:6.55vw}.intro-copy .kicker{font-size:.7rem;letter-spacing:.055em}}
 @media(max-width:820px){
-#selected article{display:flex;flex-direction:column;align-items:stretch;gap:1.5rem}
-#selected .shot{order:2}
+#selected article{display:flex;flex-direction:column;align-items:stretch;gap:1.1rem}
+#selected article>div{display:contents}
+#selected article>div>.eyebrow{order:-3;margin:0 0 -.65rem}
+#selected article>div>h3{order:-2}
+#selected article>:is(.art,.shot){order:-1;width:100%}
+#selected article p:not(.eyebrow),#selected article .actions,#selected article .sample-note{margin:0}
+#selected article .sample-note{margin-top:-.55rem}
 .profile{grid-template-columns:1fr;gap:1.6rem;padding:2.5rem 0}
 .profile h1{font-size:min(12vw,4.7rem)}
 .photo-art{width:min(86%,410px);margin:auto}
@@ -481,7 +486,7 @@ footer span{font-size:clamp(1.95rem,3.2vw,3rem)}
 .music-row{grid-template-columns:1fr;gap:1.45rem}
 .field-notes{gap:1.4rem}
 .cv dl{display:block}.cv dt{margin-top:.85rem}
-#selected .spot .shot{order:0}
+
 }
 @media(max-width:600px){
  .intro-copy .kicker{font-size:clamp(.82rem,3.68vw,.96rem)}
@@ -1230,7 +1235,7 @@ main .button.launch-demo:hover{background:var(--accent)}
 <p class="eyebrow">Luminous · December 2026</p>
 <h1>Replacing Pylon with an in-house desk</h1>
 <p class="deck">Engineering built our new desk. I coordinated user acceptance testing with seven reps across two shifts, logged 58 of our 85 requirements and feedback items, and worked with engineering to prioritize and retest launch blockers.</p>
-<div class="desk-cta"><button class="button launch-demo" type="button" data-trydesk>Try the support desk</button><span>Open a ticket, send a sample reply or move it across the board.<small>Interactive recreation with fictional data. Nothing is sent.</small></span></div>
+<div class="desk-cta"><button class="button launch-demo" type="button" data-trydesk>Try the support desk</button><span>Open a ticket, ask a question in your own words and follow up.<small>Interactive recreation with fictional data. Nothing is sent.</small></span></div>
 <div class="story"><div><h2>Which messages need a reply?</h2><p>Sometimes a message came through on time in Pylon and we still missed it. The notification was so quiet you almost had to be listening for it. One small change my team really liked in the new desk was getting to pick different sounds for different alerts and turn up the volume.</p><p>Then we ran into another problem. Every Slack message opened a ticket, even a quick “thank you.” I suggested we keep every message and let reps know when someone actually needed help. Engineering added adjustable rules and grouped follow-ups together. We retested the change before switching over on December 8.</p></div>
 <div class="toy">
 <svg viewBox="0 0 530 265" aria-hidden="true" class="bell">
@@ -1425,7 +1430,7 @@ all('[data-trydesk]').forEach(button=>{
  frame.title='Interactive support desk with fictional tickets'
  frame.setAttribute('sandbox','allow-scripts')
  deskGuide.hidden=true
- frame.src='support-desk-demo.html'
+ frame.src='support-desk-demo.html?v=conversation'
  mount.replaceChildren(frame)
  deskModal.showModal();document.body.style.overflow='hidden'
  }
